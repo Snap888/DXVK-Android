@@ -78,6 +78,7 @@ jobs:
           cp -a "package/${{ matrix.prefix }}/bin/." "dist/${{ matrix.arch }}/"
           cp "package/${{ matrix.arch }}-manifest.json" "dist/${{ matrix.arch }}/manifest.json"
           cp LICENSES.md "dist/${{ matrix.arch }}/LICENSES-project.md"
+          cp upstream/LICENSE "dist/${{ matrix.arch }}/LICENSE-DXVK.txt"
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
