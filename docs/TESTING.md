@@ -1,6 +1,6 @@
 # Тестирование и критерии готовности
 
-## Этап A — CI/package
+## Этап A — Native Android CI/package (подтверждён run #30)\n\n- Закрепить полный upstream commit и NDK toolchain.\n- Собрать D3D9, DXSO, DXVK core, Vulkan common, SPIR-V, util и Android WSI для AArch64.\n- Проверить ELF architecture и SHA-256 всех семи архивов.\n- Собрать CMake consumer с Android NDK и `--no-undefined`.\n- Проверить relocatable CMake/pkg-config, RU/EN package guides и license notices.\n- Сохранить package manifest и CI artifact.\n\n## Этап B — Native Android runtime (не выполнен)\n\nНа реальном устройстве и выбранном Vulkan driver: проверка GIPA handoff, Vulkan instance/device, Android surface, swapchain и первого present. Затем проверить смену render size, D3D9 Reset, rotation, surface recreation, выход и повторный запуск. Повторить с системным Vulkan loader и Turnip/Freedreno отдельно.\n\n## Этап C — Функциональные D3D9 тесты\n\nМинимальный набор: создание устройства, текстуры, depth buffer, render target, shaders, buffers, present; проверка memory pressure и длительный тест.\n\n## Этап D — Игровые тесты\n\nДля каждой игры отдельно: главный экран, сохранение/уровень, 15–30 минут gameplay, разрешение, текстуры/вода/тени/post effects, выход и повторный запуск.\n\n## Вторичный этап — Windows PE DLL через Wine\n\n## Этап A — CI/package
 
 - Проверить upstream commit.
 - Собрать x64 и x86.
