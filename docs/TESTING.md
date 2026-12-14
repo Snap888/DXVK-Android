@@ -80,7 +80,7 @@ CI run #3 собрал и подписал NativeActivity APK для arm64-v8a /
 adb logcat -c
 adb install -r dxvk-android-runtime-smoke.apk
 adb shell am start -n org.snap888.dxvkandroidsmoke/android.app.NativeActivity
-adb logcat -s DXVK-Android-Smoke
+adb logcat -s DXVK-Android-Smoke DXVK-Android-WSI
 ~~~
 
 Успех: лог содержит "D3D9 device created successfully" и повторяющиеся "present OK". При ошибке пришли весь вывод DXVK-Android-Smoke с момента запуска. APK использует системный Vulkan loader; custom Turnip injection и игровые порты этим тестом ещё не проверяются. Для обновления APK с другим CI signing key сначала удали старую версию: adb uninstall org.snap888.dxvkandroidsmoke.
