@@ -1,3 +1,5 @@
+> **Область документа:** Windows guest DLL через Wine/совместимый runtime. Это дополнительный сценарий. Текущие FC2/FC3/Assassin's Creed recompiler-порты используют native DXVK static library без Wine DLL ABI. Основной Android target описан в [NATIVE_ANDROID.md](NATIVE_ANDROID.md).
+
 # Android runtime: практическая модель интеграции
 
 ## 1. Не смешивать host и guest
