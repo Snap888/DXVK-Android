@@ -190,29 +190,6 @@ endif
 """,
     )
 
-    # Install all static dependencies as well as the top-level D3D9 archive.
-    for relative, old, new in [
-        ("src/util/meson.build",
-         "util_lib = static_library('util', util_src,\n  include_directories : [ dxvk_include_path ],\n)",
-         "util_lib = static_library('util', util_src,\n  include_directories : [ dxvk_include_path ],\n  install             : true,\n)"),
-        ("src/spirv/meson.build",
-         "spirv_lib = static_library('spirv', spirv_src,\n  include_directories : [ dxvk_include_path ],\n)",
-         "spirv_lib = static_library('spirv', spirv_src,\n  include_directories : [ dxvk_include_path ],\n  install             : true,\n)"),
-        ("src/vulkan/meson.build",
-         "  include_directories : [ dxvk_include_path ],\n)",
-         "  include_directories : [ dxvk_include_path ],\n  install             : true,\n)"),
-        ("src/wsi/meson.build",
-         "  include_directories : [ dxvk_include_path ])",
-         "  include_directories : [ dxvk_include_path ],\n  install             : true)"),
-        ("src/dxso/meson.build",
-         "  include_directories : [ dxvk_include_path ],\n)",
-         "  include_directories : [ dxvk_include_path ],\n  install             : true,\n)"),
-        ("src/dxvk/meson.build",
-         "  include_directories : [ dxvk_include_path ],\n)",
-         "  include_directories : [ dxvk_include_path ],\n  install             : true,\n)"),
-    ]:
-        replace_once(root / relative, old, new)
-
     replace_once(
         root / "src/wsi/wsi_platform.h",
         """#if defined(DXVK_WSI_WIN32)
