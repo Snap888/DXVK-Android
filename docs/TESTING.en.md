@@ -42,3 +42,20 @@ The x86/x64 CI pipeline validates required DLLs, PE machine types and SHA-256. W
 ## Acceptance
 
 Do not label the package Android-compatible based on cross-compilation alone. Runtime loading and at least one published test record from a real device are required. Claim game compatibility separately for each tested title.
+
+## Runtime smoke APK — ready for device testing
+
+CI run #3 built and signed a NativeActivity APK for arm64-v8a / Android API 26+. It loads the system libvulkan.so, passes GIPA to DXVK, sets ANativeWindow, creates a D3D9 device, and repeatedly clears/presents frames.
+
+[Download the APK from the Actions artifact](https://github.com/Snap888/DXVK-Android/actions/runs/49345127264/artifacts/16786411912).
+
+On-device test:
+
+~~~sh
+adb logcat -c
+adb install -r dxvk-android-runtime-smoke.apk
+adb shell am start -n org.snap888.dxvkandroidsmoke/android.app.NativeActivity
+adb logcat -s DXVK-Android-Smoke
+~~~
+
+Success is indicated by "D3D9 device created successfully" and repeated "present OK" messages. If it fails, provide the full DXVK-Android-Smoke log from launch. This APK uses the system Vulkan loader; custom Turnip injection and game ports are not covered. Each CI build uses a new debug signing key, so uninstall the previous package before updating: adb uninstall org.snap888.dxvkandroidsmoke.
