@@ -1,6 +1,6 @@
 # Native DXVK 2.6.2 for Android
 
-The **primary goal of DXVK-Android** is a reusable upstream DXVK 2.6.2 native D3D9/Vulkan static library for ARM64 Android recompiler ports. This is different from a regular Windows DLL build.
+The **primary goal of DXVK-Android** is a reusable upstream DXVK 2.6.2 native D3D9/Vulkan static library for ARM64 Android recompiler ports. This is different from a regular Windows DLL build.\n\n**Status:** native NDK build run #30 passed. All seven static archives passed AArch64 and SHA-256 validation; the CMake consumer linked with `--no-undefined`; package revision 3 includes relocatable CMake/pkg-config metadata, RU/EN guides and license notices. Android runtime/game tests have not yet been performed.
 
 ## Existing game-port integration
 
@@ -17,7 +17,7 @@ This is the actual target architecture for the shared repository.
 
 | Artifact | Purpose | Status |
 |---|---|---|
-| Native Android ARM64 static library | Integration into recompiler ports without Wine DLL ABI | Primary goal; 2.6.2 port in progress |
+| Native Android ARM64 static library | Integration into recompiler ports without Wine DLL ABI | Primary goal; CI build, package validation and CMake consumer link passed; runtime tests pending |
 | Windows PE DLL x86/x64 | Use in Wine-compatible Windows runtimes | Secondary build; DXVK 2.6.2 CI already passes |
 
 Windows DLLs do not replace the native Android library. They cannot simply be copied into gfx/dxvk9 and expected to work with the existing D3D9 bridge.
@@ -48,4 +48,4 @@ Each game project owns ANativeWindow creation, window and Vulkan loader handoff,
 
 ## Acceptance
 
-The first milestone is building the native ARM64 static target from upstream 2.6.2 and validating it in one game port. Then test FC2, FC3, and Assassin's Creed independently. Do not claim general compatibility based on compilation alone.
+The first milestone—building the native ARM64 static target and linking a CMake consumer—is complete. The next milestone is validating loading and presentation inside one game port. Then test FC2, FC3, and Assassin's Creed independently. Do not claim general compatibility based on compilation alone.
