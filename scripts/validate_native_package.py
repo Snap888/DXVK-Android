@@ -72,7 +72,7 @@ def main():
             if not path.is_file() or path.stat().st_size == 0:
                 raise SystemExit("Missing SDK package file: " + str(path.relative_to(root)))
         pc = (root / "lib/pkgconfig/dxvk-d3d9.pc").read_text(encoding="utf-8")
-        for token in ["prefix=${pcfiledir}/../..", "-Wl,--start-group",
+        for token in ["prefix=${pcfiledir}/../..", "-Wl,--start-group", "-I${includedir}",
                       "-landroid", "-llog", "-ldl"]:
             if token not in pc:
                 raise SystemExit("pkg-config metadata missing required token: " + token)
