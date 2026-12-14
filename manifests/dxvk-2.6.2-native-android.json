@@ -18,7 +18,7 @@
     "libwsi.a"
   ],
   "package_interfaces": {
-    "cmake": "DXVKAndroid::DXVK::D3D9",
+    "cmake": "DXVK::D3D9",
     "pkg_config": "dxvk-d3d9",
     "bridge_header": "include/dxvk-android/wsi_android.h",
     "documentation": ["README.md", "README.en.md"]
