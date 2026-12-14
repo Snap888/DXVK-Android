@@ -45,6 +45,8 @@ target_link_libraries(game_native PRIVATE
 ## ANativeWindow lifecycle
 
 - При создании/получении нового окна вызывайте dxvkAndroidSetWindow(window).
+- dxvkAndroidGetWindowHandle() возвращает текущий HWND-compatible handle для существующего D3D9 bridge.
+- dxvkAndroidSetRenderSize(width, height) задаёт размер буфера; нулевые размеры возвращают native geometry.
 - При смене окна передайте новый ANativeWindow; bridge удерживает собственную ссылку на активное окно.
 - При уничтожении окна вызовите dxvkAndroidSetWindow(nullptr).
 - Не уничтожайте Surface/ANativeWindow, пока DXVK ещё выполняет present.
