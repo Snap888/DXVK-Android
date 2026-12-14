@@ -1,0 +1,85 @@
+# Native Android integration contract
+
+**Статус: draft для DXVK 2.6.2.** Это контракт между общей native DXVK библиотекой и Android recompiler-портом. Конкретный D3D9 bridge остаётся в игровом репозитории.
+
+## Состав native пакета
+
+Native package содержит:
+- libdxvk_d3d9.a — D3D9 implementation;
+- libdxso.a — D3D9 shader translator;
+- libdxvk.a — DXVK core;
+- libvkcommon.a — Vulkan function loader;
+- libspirv.a — SPIR-V module implementation;
+- libutil.a — common utilities;
+- libwsi.a — Android WSI backend;
+- include/dxvk-android/wsi_android.h — C bridge API;
+- manifest.json и SHA-256 для каждого архива.
+
+Все архивы собраны для Android arm64-v8a. Это не Windows PE DLL и не Vulkan driver.
+
+## Linker contract
+
+Линковать статические библиотеки в группе, чтобы разрешить циклические ссылки между архивами:
+
+```cmake
+target_link_libraries(game_native PRIVATE
+  "-Wl,--start-group"
+  dxvk_d3d9 dxso dxvk vkcommon spirv util wsi
+  "-Wl,--end-group"
+  android vulkan log dl
+)
+```
+
+Имена imported CMake targets могут отличаться от имён архивов. Потребитель должен использовать только архивы из одного manifest/package revision.
+
+## Vulkan loader handoff
+
+1. Launcher выбирает и загружает Vulkan driver (system, Turnip или custom) своим существующим механизмом.
+2. Получает настоящий PFN_vkGetInstanceProcAddr именно из выбранного loader/driver.
+3. До создания D3D9 device вызывает dxvkAndroidSetInstanceProcAddr(gipa).
+4. Не выгружает библиотеку Vulkan, пока DXVK использует указатели функций.
+5. Передаёт тот же loader во все последующие device/swapchain lifecycle операции.
+
+Не передавайте адрес vkGetInstanceProcAddr от другого Vulkan loader и не смешивайте указатели из двух драйверов.
+
+## ANativeWindow lifecycle
+
+- При создании/получении нового окна вызывайте dxvkAndroidSetWindow(window).
+- При смене окна передайте новый ANativeWindow; bridge удерживает собственную ссылку на активное окно.
+- При уничтожении окна вызовите dxvkAndroidSetWindow(nullptr).
+- Не уничтожайте Surface/ANativeWindow, пока DXVK ещё выполняет present.
+- Передавайте размеры и события resize через game D3D9 bridge; не меняйте окно из произвольного render thread без синхронизации.
+
+WSI backend использует DXVK WsiDriver interface 2.6.2 и VK_KHR_android_surface. Режим WSI — Android.
+
+## Инициализация
+
+До первого Direct3DCreate9 / создания D3D9 device:
+- установлен Vulkan GIPA;
+- установлено действительное ANativeWindow;
+- выбран Android WSI;
+- все статические библиотеки соответствуют одному manifest;
+- внешние зависимости Vulkan driver доступны.
+
+Если GIPA или окно не установлены, инициализацию следует завершить контролируемой ошибкой, а не продолжать с случайным системным loader.
+
+## Разделение ответственности
+
+Общая библиотека владеет DXVK, Android WSI и Vulkan loader bridge. Игра владеет своим D3D9 API bridge, жизненным циклом recompiler, окном, разрешением, конфигурацией и логами. Установка Turnip/Freedreno и HUD/управление не относятся к этому пакету.
+
+## Совместимость и версии
+
+Не смешивайте архивы из разных CI runs или package revisions. Храните package revision и SHA-256 в метаданных игры. При обновлении останавливайте игру, переключайте весь набор библиотек согласованно и сохраняйте предыдущий комплект для отката.
+
+## Приёмка
+
+Для каждой игры проверять:
+- успешную загрузку всех статических зависимостей;
+- выбранный Vulkan device/driver в логах;
+- создание Vulkan instance/device;
+- создание Android surface и swapchain;
+- первый present, resize, rotation и повторное создание surface;
+- выход и повторный запуск;
+- отсутствие ошибок/крашей после смены окна.
+
+Один успешный NDK build не является runtime compatibility test.
