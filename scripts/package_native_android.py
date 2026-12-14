@@ -2,6 +2,7 @@
 """Finalize a relocatable DXVK 2.6.2 Android ARM64 SDK package."""
 import argparse
 import json
+import os
 import pathlib
 import shutil
 import sys
@@ -163,7 +164,8 @@ set(DXVKAndroid_FOUND TRUE)
     manifest_path = root / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest.update({
-        "package_revision": 2,\n        "project_commit": os.environ.get("GITHUB_SHA", "local-build"),
+        "package_revision": 2,
+        "project_commit": os.environ.get("GITHUB_SHA", "local-build"),
         "minimum_android_api": 26,
         "ndk_version": "27.3.13750724",
         "cmake_package": "DXVKAndroid",
