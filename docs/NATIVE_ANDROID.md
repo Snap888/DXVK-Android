@@ -2,7 +2,7 @@
 
 **Основная цель DXVK-Android** — отдельная переносимая сборка upstream DXVK 2.6.2 как native D3D9/Vulkan static library для ARM64 Android recompiler-портов. Это отличается от обычной Windows DLL-сборки DXVK.
 
-**Статус:** native NDK build run #30 прошёл. Семь статических архивов прошли AArch64 и SHA-256 validation; CMake consumer успешно слинковался с `--no-undefined`; package revision 3 включает relocatable CMake/pkg-config, RU/EN guides и лицензии. Android runtime/game tests ещё не выполнялись.
+**Статус:** native NDK build run #30 прошёл. Семь статических архивов прошли AArch64 и SHA-256 validation; CMake consumer успешно слинковался с `--no-undefined`; package revision 3 включает relocatable CMake/pkg-config, RU/EN guides и лицензии. CI также собрал installable NativeActivity smoke APK: он проверяет system Vulkan loader, GIPA handoff, D3D9 device creation и Clear/Present. APK ещё не запускался на физическом устройстве; Android runtime/game tests ожидают device logs.
 
 ## Существующая интеграция в игровые порты
 
