@@ -28,15 +28,15 @@ class ValidatePackageTests(unittest.TestCase):
         for name in REQUIRED:
             (self.package / name).write_bytes(("fixture:" + name).encode())
 
-    def run_validator(self, arch="x64"):
-        with mock.patch.object(validator, "pe_machine", return_value=arch):
+    def run_validator(self, expected_arch="x64", actual_arch="x64"):
+        with mock.patch.object(validator, "pe_machine", return_value=actual_arch):
             with mock.patch("sys.argv", ["validate_package.py", "--directory", str(self.package),
-                                         "--architecture", arch, "--manifest", str(self.manifest)]):
+                                         "--architecture", expected_arch, "--manifest", str(self.manifest)]):
                 with contextlib.redirect_stdout(io.StringIO()):
                     return validator.main()
 
     def test_writes_manifest_and_sha256(self):
-        self.run_validator("x64")
+        self.run_validator("x64", "x64")
         data = json.loads(self.manifest.read_text(encoding="utf-8"))
         self.assertEqual(data["guest_architecture"], "x64")
         self.assertFalse(data["android_runtime_tested"])
@@ -57,7 +57,7 @@ class ValidatePackageTests(unittest.TestCase):
 
     def test_rejects_wrong_architecture(self):
         with self.assertRaises(SystemExit):
-            self.run_validator("x86")
+            self.run_validator("x64", "x86")
 
     def test_rejects_missing_directory(self):
         self.package.rmdir()
