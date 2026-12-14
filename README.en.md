@@ -27,7 +27,7 @@ This is the primary target architecture for DXVK-Android.
 | Target | Status |
 |---|---|
 | Upstream DXVK 2.6.2 | Pinned to tag v2.6.2, commit prefix 9d6f54a |
-| Native Android ARM64 static D3D9 library | Primary target; Android WSI/loader/ARM64 port is still under development |
+| Native Android ARM64 static D3D9 library | CI build and ARM64 archive validation passed; consumer link test is being added |
 | Windows PE DLL x86/x64 | Secondary build; CI run #9 successfully built and validated both variants |
 
 **Important:** Windows PE DLLs for Wine and a native Android static library are different artifacts. Windows DLLs cannot replace the libdxvk library used by the current recompiler D3D9 bridge.
@@ -48,7 +48,7 @@ This is the primary target architecture for DXVK-Android.
 
 The shared project does not include game code, HUD, control settings, frame generation, save games, or Turnip/Freedreno installation. The Vulkan driver remains an external dependency. Each game port owns ANativeWindow, lifecycle, Vulkan loader handoff, and its D3D9 bridge.
 
-## Documentation
+## CI artifacts\n\n- [Native Android ARM64 build run #6](https://github.com/Snap888/DXVK-Android/actions/runs/49333441190) — native archives and ARM64/SHA validation passed.\n- [Windows x86/x64 build run #19](https://github.com/Snap888/DXVK-Android/actions/runs/49332873731) — both PE DLL architectures passed.\n\nThe native package has not yet been tested inside a game on an Android device.\n\n## Documentation
 
 - [Native Android target](docs/NATIVE_ANDROID.en.md)
 - [Android adapter design](docs/ADAPTER_DESIGN.en.md)
