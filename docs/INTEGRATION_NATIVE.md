@@ -124,6 +124,6 @@ Far Cry 3 branch `DXVK_2.6.2` consumes the shared WSI source from this repositor
 
 ## Smoke APK и device acceptance
 
-[CI smoke APK](https://github.com/Snap888/DXVK-Android/actions/runs/49345127264/artifacts/16786411912) использует системный `libvulkan.so`, передаёт GIPA, создаёт D3D9 device и циклически выполняет Clear/Present. Инструкция установки и сбора logcat находится в [TESTING.md](TESTING.md).
+[CI smoke APK](https://github.com/Snap888/DXVK-Android/actions/runs/49350702674/artifacts/16790266718) использует системный `libvulkan.so`, передаёт GIPA, создаёт D3D9 device и циклически выполняет Clear/Present. Инструкция установки и сбора logcat находится в [TESTING.md](TESTING.md).
 
 Smoke APK ещё не прошёл запуск на физическом устройстве. Он не проверяет custom Turnip injection и не доказывает совместимость FC2, FC3 или Assassin's Creed. Перед интеграцией в каждый порт отдельно проверять system Vulkan и поддерживаемые custom drivers.
