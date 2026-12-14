@@ -120,7 +120,7 @@ HWND hwnd = reinterpret_cast<HWND>(dxvkAndroidGetWindowHandle());
 
 ## Consumers
 
-Far Cry 3 branch `DXVK_2.6.2` consumes the shared WSI source from this repository at pinned revision `b7d256744e75eba48c05666eb5cf4c5e2960bb4c`. The game-specific D3D9 bridge loads the isolated DXVK 2.6.2 shared library and resolves the same `dxvkAndroid*` C ABI declared by `android/native/wsi_android.h`; DXVK 1.9.2b remains isolated and unchanged.
+Far Cry 3 branch `DXVK_2.6.2` consumes the shared WSI source from this repository at pinned revision `5eb921e5ec4de2d1cc17d0a850b03ebce4dfed71`. The game-specific D3D9 bridge loads the isolated DXVK 2.6.2 shared library and resolves the same `dxvkAndroid*` C ABI declared by `android/native/wsi_android.h`; DXVK 1.9.2b remains isolated and unchanged.
 
 ## Smoke APK и device acceptance
 
