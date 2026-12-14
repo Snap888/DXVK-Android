@@ -144,7 +144,7 @@ if(NOT TARGET DXVK::D3D9)
     INTERFACE_INCLUDE_DIRECTORIES
       "${_DXVK_ANDROID_ROOT}/include/dxvk;${_DXVK_ANDROID_ROOT}/include"
     INTERFACE_LINK_LIBRARIES
-      "-Wl,--start-group;${_DXVK_ANDROID_LIBS};-Wl,--end-group;android;log;dl;pthread")
+      "-Wl,--start-group;${_DXVK_ANDROID_LIBS};-Wl,--end-group;android;log;dl"\n    INTERFACE_COMPILE_OPTIONS "-pthread"\n    INTERFACE_LINK_OPTIONS "-pthread")
 endif()
 set(DXVKAndroid_FOUND TRUE)
 """
