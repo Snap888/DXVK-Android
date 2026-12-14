@@ -27,7 +27,7 @@
 | Target | Статус |
 |---|---|
 | Upstream DXVK 2.6.2 | Закреплён tag v2.6.2, commit prefix 9d6f54a |
-| Native Android ARM64 static D3D9 library | Основная цель; Android WSI/loader/ARM64 port ещё разрабатывается |
+| Native Android ARM64 static D3D9 library | CI build and ARM64 archive validation passed; package consumer link test is being added |
 | Windows PE DLL x86/x64 | Дополнительная сборка; CI run #9 успешно собрал и провалидировал оба варианта |
 
 **Важно:** Windows PE DLL для Wine и native Android static library — разные артефакты. Windows DLL нельзя использовать как замену libdxvk в текущем recompiler D3D9 bridge.
@@ -48,7 +48,7 @@
 
 Общий проект не включает игровой код, HUD, настройки управления, frame generation, сохранения или установку Turnip/Freedreno. Vulkan driver остаётся внешней зависимостью. Каждый игровой порт отвечает за ANativeWindow, lifecycle, Vulkan loader handoff и свой D3D9 bridge.
 
-## Документация
+## CI artifacts\n\n- [Native Android ARM64 build run #6](https://github.com/Snap888/DXVK-Android/actions/runs/49333441190) — native static archives and ARM64/SHA validation passed.\n- [Windows x86/x64 build run #19](https://github.com/Snap888/DXVK-Android/actions/runs/49332873731) — both PE DLL architectures passed.\n\nNative package has not yet been tested in a game on Android.\n\n## Документация
 
 - [Нативный Android target](docs/NATIVE_ANDROID.md)
 - [Проектирование Android adapter](docs/ADAPTER_DESIGN.md)
