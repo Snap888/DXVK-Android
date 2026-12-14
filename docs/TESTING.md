@@ -1,6 +1,6 @@
 # Тестирование и критерии готовности
 
-## Этап A — Native Android CI/package (подтверждён run #30)
+## Этап A — Native Android CI/package (подтверждён run #42)
 
 - Закрепить полный upstream commit и NDK toolchain.
 - Собрать D3D9, DXSO, DXVK core, Vulkan common, SPIR-V, util и Android WSI для AArch64.
