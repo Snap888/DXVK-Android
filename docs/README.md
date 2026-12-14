@@ -3,6 +3,7 @@
 ## Русский
 
 - [Архитектура](ARCHITECTURE.md)
+- [Нативный Android target DXVK 2.6.2](NATIVE_ANDROID.md)
 - [Сборка DXVK 2.6.2](BUILD.md)
 - [Модель Android runtime](ANDROID_RUNTIME.md)
 - [Интеграция в игру](INTEGRATION.md)
