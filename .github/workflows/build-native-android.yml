@@ -40,6 +40,8 @@ jobs:
 
       - name: Install Android NDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: ''
 
       - name: Install pinned NDK
         run: |
@@ -79,7 +81,7 @@ jobs:
 
       - name: Configure native ARM64 build
         run: |
-          meson setup --cross-file build-android-arm64.txt --buildtype release --prefix "$GITHUB_WORKSPACE/package/native" -Dnative_sdl2=disabled -Dnative_sdl3=disabled -Dnative_glfw=disabled upstream/build.android upstream
+          meson setup --cross-file build-android-arm64.txt --buildtype release --prefix "$GITHUB_WORKSPACE/package/native" -Dlibdir=lib -Dnative_sdl2=disabled -Dnative_sdl3=disabled -Dnative_glfw=disabled upstream/build.android upstream
 
       - name: Build native DXVK D3D9
         run: ninja -C upstream/build.android
