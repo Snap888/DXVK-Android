@@ -1,12 +1,22 @@
 # Документация DXVK-Android
 
+## Русский
+
 - [Архитектура](ARCHITECTURE.md)
 - [Сборка DXVK 2.6.2](BUILD.md)
+- [Модель Android runtime](ANDROID_RUNTIME.md)
 - [Интеграция в игру](INTEGRATION.md)
+- [Конфигурация DXVK 2.6.2](CONFIGURATION.md)
+- [Черновик SDK-контракта](SDK_CONTRACT.md)
 - [Совместимость](COMPATIBILITY.md)
 - [Тестирование и критерии готовности](TESTING.md)
 - [Диагностика](TROUBLESHOOTING.md)
 - [Релизы и версии](RELEASES.md)
 - [Безопасность](SECURITY.md)
 
-Основной язык документации — русский. Ключевые технические документы постепенно дополняются английскими версиями.
+## English
+
+- [English documentation index](README.en.md)
+- [Android runtime model](ANDROID_RUNTIME.en.md)
+
+Основной язык документации — русский. Английские документы дополняются параллельно.
