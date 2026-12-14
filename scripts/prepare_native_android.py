@@ -76,6 +76,7 @@ endif
     compiler_args += [
       '-DDXVK_WSI_ANDROID',
       '-DDXVK_NATIVE',
+      '-DDXVK_PLATFORM_LINUX',
       '-DVK_USE_PLATFORM_ANDROID_KHR',
     ]
     dxvk_name_prefix = 'dxvk_'
@@ -162,6 +163,55 @@ endif
 if platform == 'windows'
 """,
     )
+
+    replace_once(
+        root / "src/wsi/meson.build",
+        """if platform == 'windows'
+  lib_setupapi = cpp.find_library('setupapi')
+  wsi_deps += [ lib_setupapi ]
+else
+  wsi_deps += [
+    lib_sdl3.partial_dependency(compile_args: true, includes: true),
+    lib_sdl2.partial_dependency(compile_args: true, includes: true),
+    lib_glfw.partial_dependency(compile_args: true, includes: true),
+  ]
+endif
+""",
+        """if platform == 'windows'
+  lib_setupapi = cpp.find_library('setupapi')
+  wsi_deps += [ lib_setupapi ]
+elif platform != 'android'
+  wsi_deps += [
+    lib_sdl3.partial_dependency(compile_args: true, includes: true),
+    lib_sdl2.partial_dependency(compile_args: true, includes: true),
+    lib_glfw.partial_dependency(compile_args: true, includes: true),
+  ]
+endif
+""",
+    )
+
+    # Install all static dependencies as well as the top-level D3D9 archive.
+    for relative, old, new in [
+        ("src/util/meson.build",
+         "util_lib = static_library('util', util_src,\n  include_directories : [ dxvk_include_path ],\n)",
+         "util_lib = static_library('util', util_src,\n  include_directories : [ dxvk_include_path ],\n  install             : true,\n)"),
+        ("src/spirv/meson.build",
+         "spirv_lib = static_library('spirv', spirv_src,\n  include_directories : [ dxvk_include_path ],\n)",
+         "spirv_lib = static_library('spirv', spirv_src,\n  include_directories : [ dxvk_include_path ],\n  install             : true,\n)"),
+        ("src/vulkan/meson.build",
+         "  include_directories : [ dxvk_include_path ],\n)",
+         "  include_directories : [ dxvk_include_path ],\n  install             : true,\n)"),
+        ("src/wsi/meson.build",
+         "  include_directories : [ dxvk_include_path ])",
+         "  include_directories : [ dxvk_include_path ],\n  install             : true)"),
+        ("src/dxso/meson.build",
+         "  include_directories : [ dxvk_include_path ],\n)",
+         "  include_directories : [ dxvk_include_path ],\n  install             : true,\n)"),
+        ("src/dxvk/meson.build",
+         "  include_directories : [ dxvk_include_path ],\n)",
+         "  include_directories : [ dxvk_include_path ],\n  install             : true,\n)"),
+    ]:
+        replace_once(root / relative, old, new)
 
     replace_once(
         root / "src/wsi/wsi_platform.h",
