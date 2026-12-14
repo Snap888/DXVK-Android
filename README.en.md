@@ -4,7 +4,7 @@
 
 [Русская версия](README.md) · [Documentation](docs/README.en.md) · [Roadmap](ROADMAP.md)
 
-> **Current stage:** native Android ARM64 SDK revision 3 has been built and passed the CMake consumer link test and package validation. Android runtime/game tests have not been performed. Windows PE DLLs for x86/x64 are built separately and do not replace the native Android library.
+> **Current stage:** native Android ARM64 SDK revision 3 has passed four validator unit tests, the CMake consumer link test and final package validation in [CI run #37](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730). Android runtime/game tests have not been performed. Windows PE DLLs for x86/x64 are built separately and do not replace the native Android library.
 
 ## Project goal
 
@@ -51,7 +51,7 @@ The shared project does not include game code, HUD, control settings, frame gene
 ## CI artifacts
 - [Android runtime smoke APK](https://github.com/Snap888/DXVK-Android/actions/runs/49345127264/artifacts/16786411912) — signed APK to test the system Vulkan loader, D3D9 device creation and present on an ARM64 device.
 
-- [Native Android ARM64 build run #34](https://github.com/Snap888/DXVK-Android/actions/runs/49342251297) — package revision 3, ARM64/SHA validation, CMake consumer link and final package verification passed. Artifact: `dxvk-native-2.6.2-android-arm64-r3`. [Versioned preview bundle](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30-day CI artifact).
+- [Native Android ARM64 build run #37](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730) — package revision 3, ARM64/SHA validation, CMake consumer link and final package verification passed. Artifact: [dxvk-native-2.6.2-android-arm64-r3](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730/artifacts/16787573543). [Versioned preview bundle](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30-day CI artifact).
 - [Windows x86/x64 build run #48](https://github.com/Snap888/DXVK-Android/actions/runs/49345127419) — both PE DLL architectures passed.
 
 The native package has not yet been tested inside a game on an Android device; the manifest correctly records `runtime_tested: false`.
