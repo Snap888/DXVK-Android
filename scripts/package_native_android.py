@@ -232,12 +232,14 @@ set(DXVKAndroid_FOUND TRUE)
     project_licenses = project / "LICENSES.md"
     if project_licenses.is_file():
         shutil.copy2(project_licenses, license_dir / "PROJECT-LICENSES.md")
-    (root / "README.md").write_text(README_RU, encoding="utf-8")\n    (root / "README.en.md").write_text(README, encoding="utf-8")
+    (root / "README.md").write_text(README_RU, encoding="utf-8")
+    (root / "README.en.md").write_text(README, encoding="utf-8")
 
     manifest_path = root / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest.update({
-        "package_revision": 2,\n        "package_readme_languages": ["ru", "en"],
+        "package_revision": 2,
+        "package_readme_languages": ["ru", "en"],
         "project_commit": os.environ.get("GITHUB_SHA", "local-build"),
         "minimum_android_api": 26,
         "ndk_version": "27.3.13750724",
