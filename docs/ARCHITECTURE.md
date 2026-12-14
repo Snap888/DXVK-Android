@@ -1,54 +1,68 @@
-# Архитектура
+# Архитектура DXVK-Android
 
-## 1. Слои
+## 1. Два независимых build target
 
-1. **Upstream DXVK** — неизменённый или минимально изменённый исходный код doitsujin/dxvk, закреплённый по tag и commit.
-2. **Build & packaging** — CI, cross-compilation MinGW, упаковка DLL, manifest и SHA-256.
-3. **Android integration contract** — правила выбора DLL, размещения, конфигурации, логов и кэша в конкретном Wine runtime.
-4. **Game adapter** — тонкий адаптер внутри игрового приложения. Он отвечает за пути, lifecycle и UI, но не содержит форк DXVK.
-5. **Runtime/driver** — Wine/совместимый runtime и Vulkan-драйвер устройства. Это внешние зависимости.
+### Native Android ARM64 — основной target
 
-## 2. Поток рендеринга
-
-```
-Windows game (D3D8/9/10/11)
-        |
-        v
-DXVK DLLs + DXGI (Windows ABI)
-        |
-        v
-Wine / compatible runtime + guest ABI translation
-        |
-        v
-Vulkan loader / Android runtime integration
-        |
-        v
-Android Vulkan driver (Turnip/Freedreno/vendor)
-        |
-        v
+Game recompiler / D3D9 bridge (per game)
+          |
+          v
+DXVK Native D3D9 + DXSO + DXVK core (static ARM64)
+          |
+          +---- Android WSI (ANativeWindow)
+          |
+          +---- Vulkan loader bridge (launcher-provided GIPA)
+          |
+          v
+Android Vulkan driver (Turnip/Freedreno/system/vendor)
+          |
+          v
 GPU
-```
 
-Схема концептуальная: конкретный runtime может иметь собственные слои загрузки Vulkan, преобразования ABI и управления поверхностями.
+Native target links DXVK sources into the Android app. It does not load Windows PE DLLs and does not require Wine for the current recompiler integration.
 
-## 3. Архитектуры DLL
+### Windows guest DLL — secondary target
 
-- x64 DLL — для 64-битного Windows guest-процесса.
-- x86 DLL — для 32-битного Windows guest-процесса.
-- ARM64 Android host сам по себе не определяет требуемую архитектуру DLL. Выбор зависит от архитектуры запускаемой Windows-игры и возможностей runtime.
-- ARM64EC/ARM64 Windows DLL не входят в текущий scope.
+Windows game (D3D8/9/10/11)
+          |
+          v
+DXVK Windows PE DLLs (x86/x64)
+          |
+          v
+Wine-compatible runtime + guest ABI translation
+          |
+          v
+Vulkan loader/driver
 
-## 4. Изоляция приложений
+This target is useful for Wine-based environments, but it is not the integration currently used by FC2/FC3/AC recompiler ports.
 
-Каждый потребитель обязан иметь отдельные:
-- DXVK config;
-- log directory;
-- shader/pipeline cache directory;
-- выбранную версию и архитектуру DLL;
-- настройки runtime/driver.
+## 2. Shared and game-specific code
 
-Не следует делить изменяемые кэши между играми или версиями DXVK. Допускается общий read-only пакет DLL.
+Shared repository owns:
+- pinned upstream source revision and submodules;
+- Android WSI implementation and patch set;
+- Vulkan loader import bridge;
+- ARM64 portability changes;
+- native static-library build and package manifest;
+- optional Windows PE build.
 
-## 5. Границы ответственности
+Each game repository owns:
+- game/recompiler code;
+- D3D9 bridge and game-specific resource/input behavior;
+- ANativeWindow lifecycle handoff;
+- launcher driver selection and Vulkan GIPA handoff;
+- game-specific resolution, config, logs and caches.
 
-DXVK-Android отвечает за упаковку, интеграционные рекомендации и проверку пакета. Он не может гарантировать исправность Vulkan-драйвера, Wine, box64, Android surface bridge или конкретной игры.
+HUD, touch controls, frame generation, save management, and vendor driver installation are not part of the DXVK core package.
+
+## 3. Upstream source policy
+
+Keep upstream DXVK source pinned by full commit SHA. Apply Android changes as a separate, reviewable patch set. Do not embed per-game optimizations or device workarounds into the shared core without a generic test and documented reason.
+
+## 4. Android host and guest architectures
+
+Native target: Android ARM64 / arm64-v8a. Windows PE target: separate x86 or x64 guest DLL selected by the Windows process, not by Android host ABI.
+
+## 5. Runtime boundaries
+
+DXVK translates Direct3D to Vulkan. It is not a Vulkan driver. Turnip/Freedreno, vendor drivers, Android loader, ANativeWindow and app lifecycle are external platform interfaces. Native WSI and loader integration must be validated for each Android device/runtime.
