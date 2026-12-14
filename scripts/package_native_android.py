@@ -119,7 +119,7 @@ def main():
             )
             saw_libs = True
         elif line.startswith("Cflags:"):
-            output.append("Cflags: -I${includedir}/dxvk -I${includedir}/dxvk-android -pthread")
+            output.append("Cflags: -I${includedir}/dxvk -I${includedir} -pthread")
         else:
             output.append(line)
     if not saw_libs:
