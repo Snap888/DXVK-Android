@@ -53,7 +53,7 @@ DXVK 2.6.2 — maintenance-релиз, не требующий новых Vulkan
 5. Включите логирование и HUD только на время диагностики.
 6. Проверьте фактический DXVK log и Vulkan device в логах.
 
-Подробно: [Сборка](docs/BUILD.md), [Интеграция](docs/INTEGRATION.md), [Диагностика](docs/TROUBLESHOOTING.md).
+Подробно: [Сборка](docs/BUILD.md), [Android runtime](docs/ANDROID_RUNTIME.md), [Интеграция](docs/INTEGRATION.md), [Конфигурация](docs/CONFIGURATION.md), [Чек-лист подключения игровых портов](docs/PORTING_CHECKLIST.md), [Диагностика](docs/TROUBLESHOOTING.md).
 
 ## Структура
 
