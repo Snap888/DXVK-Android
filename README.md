@@ -48,7 +48,14 @@
 
 Общий проект не включает игровой код, HUD, настройки управления, frame generation, сохранения или установку Turnip/Freedreno. Vulkan driver остаётся внешней зависимостью. Каждый игровой порт отвечает за ANativeWindow, lifecycle, Vulkan loader handoff и свой D3D9 bridge.
 
-## CI artifacts\n\n- [Native Android ARM64 build run #6](https://github.com/Snap888/DXVK-Android/actions/runs/49333441190) — native static archives and ARM64/SHA validation passed.\n- [Windows x86/x64 build run #19](https://github.com/Snap888/DXVK-Android/actions/runs/49332873731) — both PE DLL architectures passed.\n\nNative package has not yet been tested in a game on Android.\n\n## Документация
+## CI artifacts
+
+- [Native Android ARM64 build run #6](https://github.com/Snap888/DXVK-Android/actions/runs/49333441190) — native static archives and ARM64/SHA validation passed.
+- [Windows x86/x64 build run #19](https://github.com/Snap888/DXVK-Android/actions/runs/49332873731) — both PE DLL architectures passed.
+
+Native package has not yet been tested in a game on Android.
+
+## Документация
 
 - [Нативный Android target](docs/NATIVE_ANDROID.md)
 - [Проектирование Android adapter](docs/ADAPTER_DESIGN.md)
