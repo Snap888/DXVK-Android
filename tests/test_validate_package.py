@@ -6,6 +6,7 @@ import importlib.util
 import io
 import json
 import pathlib
+import shutil
 import tempfile
 import unittest
 from unittest import mock
@@ -60,7 +61,7 @@ class ValidatePackageTests(unittest.TestCase):
             self.run_validator("x64", "x86")
 
     def test_rejects_missing_directory(self):
-        self.package.rmdir()
+        shutil.rmtree(self.package)
         with self.assertRaises(SystemExit):
             self.run_validator()
 
