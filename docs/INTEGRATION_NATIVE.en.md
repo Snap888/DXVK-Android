@@ -45,6 +45,8 @@ Do not pass vkGetInstanceProcAddr from a different Vulkan loader or mix function
 ## ANativeWindow lifecycle
 
 - Call dxvkAndroidSetWindow(window) when a new window becomes available.
+- dxvkAndroidGetWindowHandle() returns the current HWND-compatible handle for the existing D3D9 bridge.
+- dxvkAndroidSetRenderSize(width, height) sets buffer dimensions; zero dimensions restore native geometry.
 - Pass a replacement ANativeWindow when the window changes; the bridge retains its own reference to the active window.
 - Call dxvkAndroidSetWindow(nullptr) when the window is destroyed.
 - Do not destroy the Surface/ANativeWindow while DXVK is still presenting.
