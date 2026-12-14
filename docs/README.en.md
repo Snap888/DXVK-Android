@@ -15,3 +15,5 @@
 - [Security](SECURITY.md)
 
 - [Native SDK migration guide](MIGRATION_NATIVE.en.md)
+
+- [Testing and acceptance criteria](TESTING.en.md)
