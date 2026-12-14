@@ -107,7 +107,7 @@ not a Windows PE DLL package and does not include a Vulkan driver.
 ## CMake
 
 ```cmake
-list(APPEND CMAKE_PREFIX_PATH "/path/to/dxvk-native")
+set(DXVKAndroid_DIR "/path/to/dxvk-native/lib/cmake/DXVKAndroid")
 find_package(DXVKAndroid CONFIG REQUIRED)
 target_link_libraries(game_native PRIVATE DXVK::D3D9)
 ```
