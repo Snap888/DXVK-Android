@@ -48,7 +48,14 @@ This is the primary target architecture for DXVK-Android.
 
 The shared project does not include game code, HUD, control settings, frame generation, save games, or Turnip/Freedreno installation. The Vulkan driver remains an external dependency. Each game port owns ANativeWindow, lifecycle, Vulkan loader handoff, and its D3D9 bridge.
 
-## CI artifacts\n\n- [Native Android ARM64 build run #6](https://github.com/Snap888/DXVK-Android/actions/runs/49333441190) — native archives and ARM64/SHA validation passed.\n- [Windows x86/x64 build run #19](https://github.com/Snap888/DXVK-Android/actions/runs/49332873731) — both PE DLL architectures passed.\n\nThe native package has not yet been tested inside a game on an Android device.\n\n## Documentation
+## CI artifacts
+
+- [Native Android ARM64 build run #6](https://github.com/Snap888/DXVK-Android/actions/runs/49333441190) — native archives and ARM64/SHA validation passed.
+- [Windows x86/x64 build run #19](https://github.com/Snap888/DXVK-Android/actions/runs/49332873731) — both PE DLL architectures passed.
+
+The native package has not yet been tested inside a game on an Android device.
+
+## Documentation
 
 - [Native Android target](docs/NATIVE_ANDROID.en.md)
 - [Android adapter design](docs/ADAPTER_DESIGN.en.md)
