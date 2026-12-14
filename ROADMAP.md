@@ -1,51 +1,59 @@
 # Roadmap
 
-## Phase 0 — Documentation and baseline
+## Phase 0 — Architecture and baseline
 
-- [x] Создать структуру документации RU/EN.
+- [x] Создать RU/EN документацию.
 - [x] Зафиксировать upstream DXVK 2.6.2 tag и commit prefix.
-- [x] Описать архитектуру, Android runtime, сборку, интеграцию и тестирование.
-- [x] Подготовить черновик SDK-контракта и правила конфигурации.
-- [x] CI cross-build x86 и x64 завершён успешно (run #9).
-- [x] Проверка состава DLL, PE architecture и SHA-256 завершена.
-- [x] Артефакты x86/x64 опубликованы в Actions.
+- [x] Проверить архитектуру FC2/FC3/AC: native DXVK 1.9.2b static D3D9/Vulkan, Android WSI, launcher loader handoff.
+- [x] Отделить native Android target от Windows PE DLL target.
+- [x] CI cross-build Windows PE DLL x86/x64 и проверить состав, архитектуру, SHA-256.
+- [x] Добавить unit tests package validator; исправить ошибки фикстуры.
+- [ ] Перенести native Android WSI и Vulkan loader integration на upstream 2.6.2.
 
-## Phase 1 — Reproducible package
+## Phase 1 — Native Android 2.6.2
 
-- [x] CI cross-build x64.
-- [x] CI cross-build x86.
-- [x] PE architecture validation.
-- [x] DLL manifest + SHA-256 для каждого CI-артефакта.
-- [x] Package layout с upstream license notices.
-- [ ] Проверка воспроизводимости бинарных артефактов между независимыми запусками.
-- [ ] Версионированный GitHub Release с архивами и checksums.
+- [ ] Зафиксировать полный upstream commit SHA и submodule revisions.
+- [ ] Android WSI backend на новом WsiDriver interface.
+- [ ] Vulkan loader injection через launcher-provided vkGetInstanceProcAddr.
+- [ ] ARM64 portability patches, отделённые от игровых изменений.
+- [ ] D3D9 + DXSO + DXVK core static library для arm64-v8a.
+- [ ] SPIR-V shader generation и validation.
+- [ ] CI NDK build и manifest.
+- [ ] Smoke test: load library, create Vulkan device, present frame.
 
-## Phase 2 — Android runtime adapter
+## Phase 2 — Shared package and game adapters
 
-- [ ] Исследовать runtime interfaces в Far Cry 2 / Far Cry 3 / Assassin's Creed Android.
-- [ ] Выделить независимый install/rollback adapter.
-- [ ] Изолировать config/log/cache per game.
-- [ ] Реализовать package validation и atomic activation.
-- [ ] Не переносить game-specific пути в общий слой.
+- [ ] Стабильный package layout для native Android target.
+- [ ] Общий integration contract для FC2/FC3/AC.
+- [ ] Тонкие game-specific adapters без копирования DXVK source.
+- [ ] Per-game config/log/cache separation.
+- [ ] Versioned package selection and rollback.
+- [ ] Документировать миграцию с native 1.9.2b на 2.6.2.
 
 ## Phase 3 — Device compatibility
 
-- [ ] Qualcomm Turnip/Freedreno test matrix.
-- [ ] Qualcomm vendor Vulkan test matrix.
+- [ ] Qualcomm Turnip/Freedreno matrix (Adreno 610/740 and newer).
+- [ ] Qualcomm vendor Vulkan matrix.
 - [ ] Mali/vendor Vulkan investigation.
-- [ ] Vulkan capability reporting.
-- [ ] Swapchain/surface lifecycle tests.
+- [ ] Vulkan feature capability gating.
+- [ ] Surface lifecycle, resize, rotation and swapchain recreation tests.
 - [ ] Memory/performance profiling.
-- [ ] Реальный запуск Windows guest DLL в Android Wine runtime.
+- [ ] FC2, FC3 and Assassin's Creed runtime/game tests.
 
-## Phase 4 — SDK and stable release
+## Phase 4 — Release
 
-- [ ] Stable package API.
-- [ ] Integration sample.
-- [ ] Automated smoke test harness.
-- [ ] Android device test records.
+- [ ] Native Android ARM64 preview archive + checksums.
+- [ ] Source patch set and reproducible build metadata.
+- [ ] Stable integration API.
+- [ ] Device test records and known-issues list.
 - [ ] Stable release policy.
 
-## Initial milestone
+## Secondary target — Windows PE DLL
 
-Получены и валидированы DXVK 2.6.2 x86/x64 Windows PE DLL в CI. Следующий milestone — подготовить версионированный пакет с checksums, затем интегрировать адаптер в один Android Wine runtime и проверить запуск на устройстве. Универсальная Android-совместимость не заявляется до прохождения device tests.
+- [x] DXVK 2.6.2 x86/x64 CI build.
+- [x] PE machine type, required DLLs and SHA-256 validation.
+- [ ] Optional permanent release artifacts.
+
+## Current truth
+
+CI run #9 proves Windows PE x86/x64 cross-compilation and package validation only. It does not prove Android native compatibility. The primary milestone remains a successful NDK build and runtime smoke test for native Android ARM64.
