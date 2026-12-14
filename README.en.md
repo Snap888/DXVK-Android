@@ -4,7 +4,7 @@
 
 [Русская версия](README.md) · [Documentation](docs/README.en.md) · [Roadmap](ROADMAP.md)
 
-> **Current stage:** native Android port of DXVK 2.6.2. Existing game ports use DXVK native 1.9.2b as a static D3D9/Vulkan library. Windows PE DLLs for x86/x64 are built separately in CI, but they are not a replacement for the native Android library.
+> **Current stage:** native Android ARM64 SDK revision 3 has been built and passed the CMake consumer link test and package validation. Android runtime/game tests have not been performed. Windows PE DLLs for x86/x64 are built separately and do not replace the native Android library.
 
 ## Project goal
 
@@ -50,10 +50,10 @@ The shared project does not include game code, HUD, control settings, frame gene
 
 ## CI artifacts
 
-- [Native Android ARM64 build run #6](https://github.com/Snap888/DXVK-Android/actions/runs/49333441190) — native archives and ARM64/SHA validation passed.
+- [Native Android ARM64 build run #30](https://github.com/Snap888/DXVK-Android/actions/runs/49340929293) — package revision 3, ARM64/SHA validation, CMake consumer link and final package verification passed. Artifact: `dxvk-native-2.6.2-android-arm64-r3`.
 - [Windows x86/x64 build run #19](https://github.com/Snap888/DXVK-Android/actions/runs/49332873731) — both PE DLL architectures passed.
 
-The native package has not yet been tested inside a game on an Android device.
+The native package has not yet been tested inside a game on an Android device; the manifest correctly records `runtime_tested: false`.
 
 ## Documentation
 
