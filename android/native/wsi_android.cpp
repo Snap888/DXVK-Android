@@ -21,6 +21,8 @@ ANativeWindow* g_window = nullptr;
 HWND g_windowHandle = nullptr;
 uint32_t g_screenWidth = 0;
 uint32_t g_screenHeight = 0;
+uint32_t g_renderWidth = 0;
+uint32_t g_renderHeight = 0;
 std::atomic<uintptr_t> g_nextWindowHandle{0x1000};
 std::atomic<PFN_vkGetInstanceProcAddr> g_loaderProc{nullptr};
 
@@ -74,23 +76,47 @@ public:
   bool getDisplayMode(HMONITOR monitor, uint32_t index, WsiMode* mode) override {
     if (monitor != monitorHandle() || !mode)
       return false;
-    RECT rect{};
-    if (!getDesktopCoordinates(monitor, &rect))
+    uint32_t screenWidth = 0, screenHeight = 0;
+    uint32_t renderWidth = 0, renderHeight = 0;
+    {
+      std::lock_guard<std::mutex> lock(g_windowMutex);
+      screenWidth = g_screenWidth;
+      screenHeight = g_screenHeight;
+      renderWidth = g_renderWidth;
+      renderHeight = g_renderHeight;
+    }
+    if (!screenWidth || !screenHeight)
       return false;
+
+    if (renderWidth && renderHeight) {
+      auto scaled = [&](uint32_t percent) {
+        return WsiMode {
+          std::max(320u, (screenWidth * percent / 100u) & ~1u),
+          std::max(240u, (screenHeight * percent / 100u) & ~1u),
+          { 60, 1 }, 32, false,
+        };
+      };
+      const WsiMode modes[] = {
+        scaled(25), scaled(50), scaled(75),
+        { screenWidth, screenHeight, { 60, 1 }, 32, false },
+        { 1280, 720, { 60, 1 }, 32, false },
+        { renderWidth, renderHeight, { 60, 1 }, 32, false },
+      };
+      if (index >= sizeof(modes) / sizeof(modes[0]))
+        return false;
+      *mode = modes[index];
+      return true;
+    }
+
     static constexpr uint32_t resolutions[][2] = {
       { 640, 480 }, { 800, 600 }, { 1024, 768 },
       { 1280, 720 }, { 1280, 960 }, { 1280, 1024 },
       { 1600, 900 }, { 1600, 1200 }, { 1920, 1080 },
     };
     std::vector<WsiMode> modes;
-    for (const auto& resolution : resolutions) {
-      if (resolution[0] > uint32_t(rect.right) || resolution[1] > uint32_t(rect.bottom))
-        continue;
-      if (resolution[0] == uint32_t(rect.right) && resolution[1] == uint32_t(rect.bottom))
-        continue;
+    for (const auto& resolution : resolutions)
       modes.push_back({ resolution[0], resolution[1], { 60, 1 }, 32, false });
-    }
-    modes.push_back({ uint32_t(rect.right), uint32_t(rect.bottom), { 60, 1 }, 32, false });
+    modes.push_back({ screenWidth, screenHeight, { 60, 1 }, 32, false });
     if (index >= modes.size())
       return false;
     *mode = modes[index];
@@ -233,19 +259,15 @@ extern "C" void* dxvkAndroidGetWindowHandle() {
 }
 
 extern "C" void dxvkAndroidSetRenderSize(uint32_t width, uint32_t height) {
-  uint32_t screenWidth = 0;
-  uint32_t screenHeight = 0;
-  {
-    std::lock_guard<std::mutex> lock(dxvk::wsi::g_windowMutex);
-    screenWidth = dxvk::wsi::g_screenWidth;
-    screenHeight = dxvk::wsi::g_screenHeight;
-  }
-  ANativeWindow* window = dxvk::wsi::acquireWindow();
+  std::lock_guard<std::mutex> lock(dxvk::wsi::g_windowMutex);
+  dxvk::wsi::g_renderWidth = width;
+  dxvk::wsi::g_renderHeight = height;
+  ANativeWindow* window = dxvk::wsi::g_window;
   if (!window)
     return;
-  if (width && height && width <= screenWidth && height <= screenHeight)
+  if (width && height && width < dxvk::wsi::g_screenWidth
+      && height < dxvk::wsi::g_screenHeight)
     ANativeWindow_setBuffersGeometry(window, int32_t(width), int32_t(height), 0);
   else
     ANativeWindow_setBuffersGeometry(window, 0, 0, 0);
-  ANativeWindow_release(window);
 }
