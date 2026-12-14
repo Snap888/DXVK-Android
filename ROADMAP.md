@@ -57,4 +57,14 @@
 ## Current truth
 
 CI run #9 proves Windows PE x86/x64 cross-compilation and package validation only. It does not prove Android native compatibility. The primary milestone remains a successful NDK build and runtime smoke test for native Android ARM64.
-\n\n## Native Android ARM64 progress\n\n- [x] Pin upstream DXVK 2.6.2 and NDK 27.3.13750724.\n- [x] Build D3D9, DXSO, DXVK core, Vulkan common, SPIR-V, utility and Android WSI static archives for AArch64.\n- [x] Validate all seven archive architectures and SHA-256; upload CI artifact.\n- [x] Export the Android ANativeWindow and selected Vulkan loader bridge symbols in `libwsi.a`.\n- [ ] Verify relocatable CMake/pkg-config consumer link in CI.\n- [ ] Test Android surface, swapchain, present, resize/rotation and lifecycle on device.\n- [ ] Integrate the shared package into FC2, FC3 and Assassin's Creed and run game-specific regression tests.\n
+
+
+## Native Android ARM64 progress
+
+- [x] Pin upstream DXVK 2.6.2 and NDK 27.3.13750724.
+- [x] Build D3D9, DXSO, DXVK core, Vulkan common, SPIR-V, utility and Android WSI static archives for AArch64.
+- [x] Validate all seven archive architectures and SHA-256; upload CI artifact.
+- [x] Export the Android ANativeWindow and selected Vulkan loader bridge symbols in `libwsi.a`.
+- [ ] Verify relocatable CMake/pkg-config consumer link in CI.
+- [ ] Test Android surface, swapchain, present, resize/rotation and lifecycle on device.
+- [ ] Integrate the shared package into FC2, FC3 and Assassin's Creed and run game-specific regression tests.
