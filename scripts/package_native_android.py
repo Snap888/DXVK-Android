@@ -238,7 +238,7 @@ set(DXVKAndroid_FOUND TRUE)
     manifest_path = root / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest.update({
-        "package_revision": 2,
+        "package_revision": 3,
         "package_readme_languages": ["ru", "en"],
         "project_commit": os.environ.get("GITHUB_SHA", "local-build"),
         "minimum_android_api": 26,
