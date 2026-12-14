@@ -85,4 +85,7 @@ For each game, test:
 - no errors/crashes after window replacement.
 
 A successful NDK build alone is not a runtime compatibility test.
-\n## SDK package\n\nThe native artifact includes relocatable `pkg-config` metadata (`dxvk-d3d9.pc`) and a CMake config exporting `DXVK::D3D9`. Prefer `find_package(DXVKAndroid CONFIG REQUIRED)` and link `DXVK::D3D9`; it supplies the complete static archive group and Android system libraries. The package finalizer copies upstream/project license notices and a README. See `scripts/PACKAGE_NATIVE.md`.\n
+
+## SDK package
+
+The native artifact includes relocatable `pkg-config` metadata (`dxvk-d3d9.pc`) and a CMake config exporting `DXVK::D3D9`. Prefer `find_package(DXVKAndroid CONFIG REQUIRED)` and link `DXVK::D3D9`; it supplies the complete static archive group and Android system libraries. The package finalizer copies upstream/project license notices and a README. See `scripts/PACKAGE_NATIVE.md`.
