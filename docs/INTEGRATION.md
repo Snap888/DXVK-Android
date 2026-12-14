@@ -1,3 +1,5 @@
+> **Важно:** этот документ описывает дополнительный сценарий Windows PE DLL через Wine/совместимый runtime. Для текущих recompiler-портов FC2/FC3/Assassin's Creed основной сценарий — native Android ARM64 static library. См. [Native Android integration](INTEGRATION_NATIVE.md) и [Native Android target](NATIVE_ANDROID.md).
+
 # Интеграция в Android-игровой проект
 
 ## Общие условия
