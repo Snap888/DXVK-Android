@@ -236,6 +236,13 @@ extern "C" void dxvkAndroidSetWindow(ANativeWindow* window) {
     }
     previous = dxvk::wsi::g_window;
     dxvk::wsi::g_window = window;
+    dxvk::wsi::g_screenWidth = window ? uint32_t(ANativeWindow_getWidth(window)) : 0;
+    dxvk::wsi::g_screenHeight = window ? uint32_t(ANativeWindow_getHeight(window)) : 0;
+    if (window && dxvk::wsi::g_renderWidth && dxvk::wsi::g_renderHeight
+        && dxvk::wsi::g_renderWidth < dxvk::wsi::g_screenWidth
+        && dxvk::wsi::g_renderHeight < dxvk::wsi::g_screenHeight)
+      ANativeWindow_setBuffersGeometry(window, int32_t(dxvk::wsi::g_renderWidth),
+                                       int32_t(dxvk::wsi::g_renderHeight), 0);
     dxvk::wsi::g_windowHandle = window
       ? reinterpret_cast<HWND>(dxvk::wsi::g_nextWindowHandle.fetch_add(1, std::memory_order_relaxed))
       : nullptr;
