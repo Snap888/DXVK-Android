@@ -32,4 +32,4 @@
 
 ## Текущий статус DXVK 2.6.2
 
-CI run #9 успешно собрал и провалидировал оба гостевых варианта (x86 и x64). Это **CI artifacts**, не Stable и не Android-compatible release. Проверка загрузки DLL в Android Wine runtime ещё не выполнена. Временные артефакты Actions хранятся 30 дней; до выпуска постоянного пакета нужно подготовить версионированный архив и checksums.
+Windows PE x86/x64: [CI run #42](https://github.com/Snap888/DXVK-Android/actions/runs/49341878655) успешно собрал и провалидировал оба гостевых варианта. Native Android ARM64: [CI run #34](https://github.com/Snap888/DXVK-Android/actions/runs/49342251297) собрал SDK revision 3, проверил семь AArch64 архивов и SHA-256, выполнил CMake consumer link с `--no-undefined` и `pkg-config --validate`.\n\nВерсионированный preview bundle доступен как [Actions artifact](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30 дней). Публикация GitHub prerelease опциональна и требует repository secret `RELEASE_TOKEN` с правом `contents:write`. На данный момент публичный GitHub Release не создан. Android runtime/device tests не выполнялись; пакет не объявляется Android-compatible.
