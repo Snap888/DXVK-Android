@@ -18,10 +18,9 @@
 namespace dxvk::wsi {
 namespace {
 
-constexpr const char* kLogTag = "DXVK-Android-WSI";
-#define WSI_LOGI(...) __android_log_print(ANDROID_LOG_INFO, kLogTag, __VA_ARGS__)
-#define WSI_LOGW(...) __android_log_print(ANDROID_LOG_WARN, kLogTag, __VA_ARGS__)
-#define WSI_LOGE(...) __android_log_print(ANDROID_LOG_ERROR, kLogTag, __VA_ARGS__)
+#define WSI_LOGI(...) __android_log_print(ANDROID_LOG_INFO, "DXVK-Android-WSI", __VA_ARGS__)
+#define WSI_LOGW(...) __android_log_print(ANDROID_LOG_WARN, "DXVK-Android-WSI", __VA_ARGS__)
+#define WSI_LOGE(...) __android_log_print(ANDROID_LOG_ERROR, "DXVK-Android-WSI", __VA_ARGS__)
 
 std::mutex g_windowMutex;
 ANativeWindow* g_window = nullptr;
