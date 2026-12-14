@@ -50,8 +50,8 @@ The shared project does not include game code, HUD, control settings, frame gene
 
 ## CI artifacts
 
-- [Native Android ARM64 build run #30](https://github.com/Snap888/DXVK-Android/actions/runs/49340929293) — package revision 3, ARM64/SHA validation, CMake consumer link and final package verification passed. Artifact: `dxvk-native-2.6.2-android-arm64-r3`.
-- [Windows x86/x64 build run #19](https://github.com/Snap888/DXVK-Android/actions/runs/49332873731) — both PE DLL architectures passed.
+- [Native Android ARM64 build run #34](https://github.com/Snap888/DXVK-Android/actions/runs/49342251297) — package revision 3, ARM64/SHA validation, CMake consumer link and final package verification passed. Artifact: `dxvk-native-2.6.2-android-arm64-r3`. [Versioned preview bundle](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30-day CI artifact).
+- [Windows x86/x64 build run #42](https://github.com/Snap888/DXVK-Android/actions/runs/49341878655) — both PE DLL architectures passed.
 
 The native package has not yet been tested inside a game on an Android device; the manifest correctly records `runtime_tested: false`.
 
