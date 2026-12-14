@@ -72,7 +72,7 @@
 
 CI run #3 собрал и подписал NativeActivity APK для arm64-v8a / Android API 26+. Он загружает системный libvulkan.so, передаёт GIPA в DXVK, устанавливает ANativeWindow, создаёт D3D9 device и выполняет повторный Clear/Present.
 
-[Скачать APK из Actions artifact](https://github.com/Snap888/DXVK-Android/actions/runs/49345127264/artifacts/16786411912).
+[Скачать APK из Actions artifact](https://github.com/Snap888/DXVK-Android/actions/runs/49350702674/artifacts/16790266718).
 
 Проверка на устройстве:
 
