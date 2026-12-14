@@ -18,6 +18,8 @@ namespace {
 
 std::mutex g_windowMutex;
 ANativeWindow* g_window = nullptr;
+HWND g_windowHandle = nullptr;
+std::atomic<uintptr_t> g_nextWindowHandle{0x1000};
 std::atomic<PFN_vkGetInstanceProcAddr> g_loaderProc{nullptr};
 
 HMONITOR monitorHandle() {
@@ -26,7 +28,7 @@ HMONITOR monitorHandle() {
 
 ANativeWindow* acquireWindow(HWND handle = nullptr) {
   std::lock_guard<std::mutex> lock(g_windowMutex);
-  if (!g_window || (handle && handle != reinterpret_cast<HWND>(g_window)))
+  if (!g_window || (handle && handle != g_windowHandle))
     return nullptr;
   ANativeWindow_acquire(g_window);
   return g_window;
@@ -48,7 +50,7 @@ public:
     if (monitor != monitorHandle())
       return false;
     std::fill(std::begin(name), std::end(name), WCHAR{0});
-    constexpr char label[] = "Android Display";
+    constexpr char label[] = "DISPLAY1";
     for (size_t i = 0; i + 1 < sizeof(label); ++i)
       name[i] = static_cast<WCHAR>(label[i]);
     return true;
@@ -69,7 +71,29 @@ public:
   }
 
   bool getDisplayMode(HMONITOR monitor, uint32_t index, WsiMode* mode) override {
-    return index == 0 && getCurrentDisplayMode(monitor, mode);
+    if (monitor != monitorHandle() || !mode)
+      return false;
+    RECT rect{};
+    if (!getDesktopCoordinates(monitor, &rect))
+      return false;
+    static constexpr uint32_t resolutions[][2] = {
+      { 640, 480 }, { 800, 600 }, { 1024, 768 },
+      { 1280, 720 }, { 1280, 960 }, { 1280, 1024 },
+      { 1600, 900 }, { 1600, 1200 }, { 1920, 1080 },
+    };
+    std::vector<WsiMode> modes;
+    for (const auto& resolution : resolutions) {
+      if (resolution[0] > uint32_t(rect.right) || resolution[1] > uint32_t(rect.bottom))
+        continue;
+      if (resolution[0] == uint32_t(rect.right) && resolution[1] == uint32_t(rect.bottom))
+        continue;
+      modes.push_back({ resolution[0], resolution[1], { 60, 1 }, 32, false });
+    }
+    modes.push_back({ uint32_t(rect.right), uint32_t(rect.bottom), { 60, 1 }, 32, false });
+    if (index >= modes.size())
+      return false;
+    *mode = modes[index];
+    return true;
   }
 
   bool getCurrentDisplayMode(HMONITOR monitor, WsiMode* mode) override {
@@ -132,7 +156,7 @@ public:
   HMONITOR getWindowMonitor(HWND handle) override { return isWindow(handle) ? monitorHandle() : nullptr; }
   bool isWindow(HWND handle) override {
     std::lock_guard<std::mutex> lock(g_windowMutex);
-    return g_window && handle == reinterpret_cast<HWND>(g_window);
+    return g_window && handle == g_windowHandle;
   }
   bool isMinimized(HWND) override { return false; }
   bool isOccluded(HWND) override { return false; }
@@ -178,8 +202,16 @@ extern "C" void dxvkAndroidSetWindow(ANativeWindow* window) {
   ANativeWindow* previous = nullptr;
   {
     std::lock_guard<std::mutex> lock(dxvk::wsi::g_windowMutex);
+    if (window == dxvk::wsi::g_window) {
+      if (window)
+        ANativeWindow_release(window);
+      return;
+    }
     previous = dxvk::wsi::g_window;
     dxvk::wsi::g_window = window;
+    dxvk::wsi::g_windowHandle = window
+      ? reinterpret_cast<HWND>(dxvk::wsi::g_nextWindowHandle.fetch_add(1, std::memory_order_relaxed))
+      : nullptr;
   }
   if (previous)
     ANativeWindow_release(previous);
@@ -196,7 +228,7 @@ extern "C" PFN_vkGetInstanceProcAddr dxvkAndroidGetInstanceProcAddr() {
 
 extern "C" void* dxvkAndroidGetWindowHandle() {
   std::lock_guard<std::mutex> lock(dxvk::wsi::g_windowMutex);
-  return reinterpret_cast<void*>(dxvk::wsi::g_window);
+  return reinterpret_cast<void*>(dxvk::wsi::g_windowHandle);
 }
 
 extern "C" void dxvkAndroidSetRenderSize(uint32_t width, uint32_t height) {
