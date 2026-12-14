@@ -6,6 +6,13 @@
   "package_revision": 1,
   "guest_architectures": ["x86", "x64"],
   "apis": ["D3D8", "D3D9", "D3D10", "D3D11", "DXGI"],
+  "ci": {
+    "status": "success",
+    "workflow_run_id": 49323308936,
+    "commit": "562ca5db894ad250952181c8741e1d2ae355f9e7",
+    "artifacts": ["dxvk-2.6.2-x86", "dxvk-2.6.2-x64"],
+    "validation": ["required_dlls", "non_empty_files", "pe_architecture", "sha256"]
+  },
   "android_runtime_tested": false,
-  "status": "source-pinned; CI build pending"
+  "status": "ci-build-and-package-validation-passed"
 }
