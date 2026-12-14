@@ -1,6 +1,6 @@
 # Native Android integration contract
 
-**Status: draft for DXVK 2.6.2; native archives build and package hash validation passed in CI. Consumer link and Android runtime acceptance remain pending.** This contract defines the boundary between the shared native DXVK library and an Android recompiler port. The game-specific D3D9 bridge remains in the game repository.
+**Status: draft for DXVK 2.6.2; native archives, package SHA-256 validation and CMake consumer link passed in CI run #30. Android runtime acceptance remains pending.** This contract defines the boundary between the shared native DXVK library and an Android recompiler port. The game-specific D3D9 bridge remains in the game repository.
 
 ## Native package contents
 
@@ -45,7 +45,7 @@ Do not pass vkGetInstanceProcAddr from a different Vulkan loader or mix function
 ## ANativeWindow lifecycle
 
 - Call dxvkAndroidSetWindow(window) when a new window becomes available.
-- dxvkAndroidGetWindowHandle() returns the current HWND-compatible handle for the existing D3D9 bridge.
+- dxvkAndroidGetWindowHandle() returns an opaque HWND-compatible handle with a new generation ID on each window replacement; do not treat it as an ANativeWindow pointer.
 - dxvkAndroidSetRenderSize(width, height) sets buffer dimensions; zero dimensions restore native geometry.
 - Pass a replacement ANativeWindow when the window changes; the bridge retains its own reference to the active window.
 - Call dxvkAndroidSetWindow(nullptr) when the window is destroyed.
