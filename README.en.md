@@ -1,56 +1,65 @@
 # DXVK-Android
 
-**A reusable Android integration and packaging layer for DXVK used by Windows games running through Wine-compatible runtimes.**
+**Reusable native DXVK 2.6.2 for Android ARM64 game recompiler ports.**
 
 [Русская версия](README.md) · [Documentation](docs/README.en.md) · [Roadmap](ROADMAP.md)
 
-> **Current stage: Foundation / DXVK 2.6.2.** Documentation and a reproducible upstream build pipeline are being established. Android-ready binaries and device compatibility are not claimed until runtime tests pass.
+> **Current stage:** native Android port of DXVK 2.6.2. Existing game ports use DXVK native 1.9.2b as a static D3D9/Vulkan library. Windows PE DLLs for x86/x64 are built separately in CI, but they are not a replacement for the native Android library.
 
-## Goal
+## Project goal
 
-Maintain one reusable DXVK package and integration contract for multiple Android game ports, rather than copying and independently patching DXVK in every game repository.
+Move shared DXVK native source, Android WSI, Vulkan loader bridge, ARM64 portability fixes, and build scripts out of individual game repositories into one maintained project. FC2, FC3, and Assassin's Creed should consume one pinned DXVK version and shared Android patch set, while game code and each D3D9 recompiler bridge remain in their respective repositories.
 
-## Pinned baseline
+## Existing integration
 
-| Item | Value |
+The [Far Cry 2](https://github.com/Snap888/far-cry-2-android), [Far Cry 3](https://github.com/Snap888/far-cry-3-android), and [Assassin's Creed](https://github.com/Snap888/assassins-creed-android) repositories use the same architecture:
+
+- gfx/dxvk9 builds DXVK native 1.9.2b as a static library;
+- DXVK_NATIVE, D3D9, DXVK core, DXSO, and Vulkan are used;
+- android_wsi.cpp connects DXVK to ANativeWindow;
+- the launcher selects the Vulkan driver and passes vkGetInstanceProcAddr;
+- the source revision is pinned by full Git SHA, with separate preparation and shader-generation scripts.
+
+This is the primary target architecture for DXVK-Android.
+
+## Version and artifacts
+
+| Target | Status |
 |---|---|
-| Upstream | [doitsujin/dxvk](https://github.com/doitsujin/dxvk) |
-| Version | **2.6.2** |
-| Tag | `v2.6.2` |
-| Upstream commit prefix | `9d6f54a` |
-| APIs | D3D8/9/10/11 → Vulkan; DXGI |
-| Android support | Must be validated; not officially claimed by upstream |
+| Upstream DXVK 2.6.2 | Pinned to tag v2.6.2, commit prefix 9d6f54a |
+| Native Android ARM64 static D3D9 library | Primary target; Android WSI/loader/ARM64 port is still under development |
+| Windows PE DLL x86/x64 | Secondary build; CI run #9 successfully built and validated both variants |
 
-## Scope
+**Important:** Windows PE DLLs for Wine and a native Android static library are different artifacts. Windows DLLs cannot replace the libdxvk library used by the current recompiler D3D9 bridge.
 
-- Pinned upstream source revision.
-- CI builds of Windows PE DLLs for x86 and x64 Windows guest processes.
-- Package manifest, hashes, and architecture validation.
-- Android runtime integration guidance.
-- Per-game configuration, log, and cache isolation.
-- Compatibility matrix and repeatable tests.
-- Russian and English documentation.
+## Native build plan
 
-## Important limitations
+1. Pin upstream v2.6.2 and submodules.
+2. Port Android WSI to the DXVK 2.6.2 WsiDriver API.
+3. Add safe Vulkan loader import using the launcher's vkGetInstanceProcAddr.
+4. Isolate only the required ARM64 portability patches.
+5. Build D3D9 + DXSO + DXVK core as an ARM64 static library with the Android NDK.
+6. Generate and validate embedded SPIR-V shaders.
+7. Validate ABI, symbols, manifest, and SHA-256.
+8. Integrate one shared package into FC2/FC3/AC through thin game-specific adapters.
+9. Test loading, Vulkan device creation, presentation, relaunch, and game scenes on a real device.
 
-- DXVK is not a Vulkan driver or an Android-native D3D runtime.
-- Standard DXVK DLLs target the Windows ABI and are loaded through Wine or a compatible runtime.
-- Turnip/Freedreno and vendor Vulkan drivers are external dependencies.
-- Android host ABI and Windows guest DLL architecture are separate: choose x86/x64 DLLs based on the Windows process.
-- No device compatibility claim is made without real runtime and game testing.
+## Responsibility boundaries
+
+The shared project does not include game code, HUD, control settings, frame generation, save games, or Turnip/Freedreno installation. The Vulkan driver remains an external dependency. Each game port owns ANativeWindow, lifecycle, Vulkan loader handoff, and its D3D9 bridge.
 
 ## Documentation
 
-- [Documentation index](docs/README.en.md)
-- [Build guide](docs/BUILD.md)
-- [Android runtime model](docs/ANDROID_RUNTIME.en.md)
-- [Game integration](docs/INTEGRATION.md)
-- [Configuration](docs/CONFIGURATION.md)
-- [SDK contract draft](docs/SDK_CONTRACT.md)
+- [Native Android target](docs/NATIVE_ANDROID.en.md)
+- [Android adapter design](docs/ADAPTER_DESIGN.en.md)
 - [Architecture](docs/ARCHITECTURE.md)
-- [Compatibility matrix](docs/COMPATIBILITY.md)
+- [Build guide](docs/BUILD.md)
+- [Integration](docs/INTEGRATION.md)
+- [Configuration](docs/CONFIGURATION.md)
 - [Testing](docs/TESTING.md)
-- [Troubleshooting](docs/TROUBLESHOOTING.md)
-- [Release and versioning](docs/RELEASES.md)
-- [Security](docs/SECURITY.md)
-- [Licensing](LICENSES.md)
+- [Compatibility](docs/COMPATIBILITY.md)
+- [Roadmap](ROADMAP.md)
+
+## Licensing
+
+DXVK uses the zlib license. Android adaptations and additional components must preserve upstream notices and their own licenses. See LICENSES.md.
