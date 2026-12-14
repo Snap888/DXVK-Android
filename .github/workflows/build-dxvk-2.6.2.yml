@@ -1,0 +1,88 @@
+name: Build DXVK 2.6.2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-dxvk-2.6.2.yml"
+      - "scripts/**"
+      - "manifests/**"
+  pull_request:
+    paths:
+      - ".github/workflows/build-dxvk-2.6.2.yml"
+      - "scripts/**"
+      - "manifests/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dxvk-262-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build ${{ matrix.arch }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            cross_file: build-win64.txt
+            build_dir: build.w64
+            prefix: out/x64
+            compiler: x86_64-w64-mingw32-g++
+          - arch: x86
+            cross_file: build-win32.txt
+            build_dir: build.w32
+            prefix: out/x86
+            compiler: i686-w64-mingw32-g++
+
+    steps:
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ca-certificates git build-essential pkg-config meson ninja-build mingw-w64 glslang-tools wine wine64 python3
+          meson --version
+          ninja --version
+          ${{ matrix.compiler }} --version
+
+      - name: Checkout pinned upstream DXVK
+        env:
+          DXVK_TAG: v2.6.2
+          EXPECTED_PREFIX: "9d6f54a"
+        run: |
+          git clone --recursive --branch "$DXVK_TAG" --depth 1 https://github.com/doitsujin/dxvk.git upstream
+          cd upstream
+          ACTUAL="$(git rev-parse HEAD)"
+          echo "Upstream commit: $ACTUAL"
+          case "$ACTUAL" in
+            "$EXPECTED_PREFIX"*) ;;
+            *) echo "::error::Unexpected upstream commit $ACTUAL"; exit 1 ;;
+          esac
+          git submodule status
+
+      - name: Configure and build
+        working-directory: upstream
+        run: |
+          meson setup --cross-file "${{ matrix.cross_file }}" --buildtype release --prefix "$GITHUB_WORKSPACE/package/${{ matrix.prefix }}" "${{ matrix.build_dir }}"
+          ninja -C "${{ matrix.build_dir }}"
+          meson install -C "${{ matrix.build_dir }}" --skip-subprojects
+
+      - name: Validate DLL package
+        run: |
+          python3 scripts/validate_package.py --directory "package/${{ matrix.prefix }}/bin" --architecture "${{ matrix.arch }}" --manifest "package/${{ matrix.arch }}-manifest.json"
+          mkdir -p "dist/${{ matrix.arch }}"
+          cp -a "package/${{ matrix.prefix }}/bin/." "dist/${{ matrix.arch }}/"
+          cp "package/${{ matrix.arch }}-manifest.json" "dist/${{ matrix.arch }}/manifest.json"
+          cp LICENSES.md "dist/${{ matrix.arch }}/LICENSES-project.md"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dxvk-2.6.2-${{ matrix.arch }}
+          path: dist/${{ matrix.arch }}/
+          if-no-files-found: error
+          retention-days: 30
