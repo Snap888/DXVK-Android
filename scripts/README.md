@@ -4,3 +4,12 @@
 - CI calls this script after each x86/x64 cross-build and stores the generated JSON manifest with the artifact.
 
 The script does not prove that the DLL loads in Wine or works on Android. Runtime validation is tracked separately in the compatibility matrix.
+
+
+## Native Android scripts
+
+- `prepare_native_android.py` verifies the exact upstream DXVK 2.6.2 commit and applies the Android WSI, Vulkan loader import and Meson static-library packaging changes to a clean upstream checkout.
+- `validate_native_package.py` checks the required ARM64 static archives, inspects ELF member architecture and emits a SHA-256 manifest.
+- Native WSI bridge sources are in `android/native/`; they are shared platform code, not game-specific code.
+
+The patcher intentionally fails when a source anchor changes. Update and review the patch set rather than applying partial or fuzzy edits to a different upstream revision.
