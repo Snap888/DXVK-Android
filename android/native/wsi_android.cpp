@@ -6,6 +6,9 @@
 #include <vulkan/vulkan_android.h>
 
 #include <algorithm>
+#include <atomic>
+#include <cstdint>
+#include <iterator>
 #include <mutex>
 #include <string>
 #include <vector>
