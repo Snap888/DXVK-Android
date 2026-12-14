@@ -1,3 +1,5 @@
+> **Scope:** Windows guest DLL through Wine/compatible runtime. This is the secondary scenario. Current FC2/FC3/Assassin's Creed recompiler ports use a native DXVK static library without the Wine DLL ABI. See [NATIVE_ANDROID.en.md](NATIVE_ANDROID.en.md) for the primary Android target.
+
 # Android runtime integration model
 
 DXVK 2.6.2 Windows DLLs are not Android ELF libraries. They must be loaded by Wine or a compatible Windows API runtime. The Android host ABI and Windows guest architecture are separate concerns.
