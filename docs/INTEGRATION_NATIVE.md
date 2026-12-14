@@ -1,6 +1,6 @@
 # Native Android integration contract
 
-**Статус: draft для DXVK 2.6.2; native archives, package SHA-256 validation and CMake consumer link passed in CI run #30. Android runtime acceptance remains pending.** Это контракт между общей native DXVK библиотекой и Android recompiler-портом. Конкретный D3D9 bridge остаётся в игровом репозитории.
+**Статус: draft для DXVK 2.6.2; native archives, package SHA-256 validation and CMake consumer link passed in CI run #42. Android runtime acceptance remains pending.** Это контракт между общей native DXVK библиотекой и Android recompiler-портом. Конкретный D3D9 bridge остаётся в игровом репозитории.
 
 ## Состав native пакета
 
