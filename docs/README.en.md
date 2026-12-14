@@ -17,3 +17,5 @@
 - [Native SDK migration guide](MIGRATION_NATIVE.en.md)
 
 - [Testing and acceptance criteria](TESTING.en.md)
+
+- [Release channels and status](RELEASES.en.md)
