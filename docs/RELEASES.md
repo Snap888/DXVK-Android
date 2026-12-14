@@ -12,14 +12,14 @@
 
 ## Release checklist
 
-- [ ] Source tag и commit зафиксированы.
-- [ ] Лицензии и notices включены.
-- [ ] x86 и x64 сборки проверены.
-- [ ] PE architecture проверена.
-- [ ] Состав DLL соответствует manifest.
-- [ ] SHA-256 опубликованы.
-- [ ] Build logs и toolchain versions доступны.
-- [ ] Release notes описывают локальные изменения.
+- [x] Source tag и commit зафиксированы.
+- [x] Лицензии и notices включены в native SDK package.
+- [x] x86 и x64 сборки проверены.
+- [x] PE architecture проверена.
+- [x] Состав DLL соответствует manifest.
+- [x] SHA-256 опубликованы в CI artifacts.
+- [x] Build logs и toolchain versions доступны.
+- [x] Preview notes описывают локальные изменения; stable release ещё не создан.
 - [ ] Android runtime tests указаны честно.
 - [ ] Ограничения и известные проблемы перечислены.
 
@@ -32,6 +32,6 @@
 
 ## Текущий статус DXVK 2.6.2
 
-Windows PE x86/x64: [CI run #42](https://github.com/Snap888/DXVK-Android/actions/runs/49341878655) успешно собрал и провалидировал оба гостевых варианта. Native Android ARM64: [CI run #34](https://github.com/Snap888/DXVK-Android/actions/runs/49342251297) собрал SDK revision 3, проверил семь AArch64 архивов и SHA-256, выполнил CMake consumer link с `--no-undefined` и `pkg-config --validate`.
+Windows PE x86/x64: [CI run #48](https://github.com/Snap888/DXVK-Android/actions/runs/49345127419) успешно собрал и провалидировал оба гостевых варианта. Native Android ARM64: [CI run #37](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730) собрал SDK revision 3, проверил семь AArch64 архивов и SHA-256, выполнил CMake consumer link с `--no-undefined` и `pkg-config --validate`.
 
-Версионированный preview bundle доступен как [Actions artifact](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30 дней). Публикация GitHub prerelease опциональна и требует repository secret `RELEASE_TOKEN` с правом `contents:write`. На данный момент публичный GitHub Release не создан. Android runtime/device tests не выполнялись; пакет не объявляется Android-compatible.
+Версионированный preview bundle доступен как [latest ARM64 Actions artifact](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730/artifacts/16787573543); versioned preview bundle remains in [run #35](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30 дней). Публикация GitHub prerelease опциональна и требует repository secret `RELEASE_TOKEN` с правом `contents:write`. На данный момент публичный GitHub Release не создан. Android runtime/device tests не выполнялись; пакет не объявляется Android-compatible.
