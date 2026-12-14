@@ -36,7 +36,7 @@ target_link_libraries(game_native PRIVATE
 
 1. Launcher выбирает и загружает Vulkan driver (system, Turnip или custom) своим существующим механизмом.
 2. Получает настоящий PFN_vkGetInstanceProcAddr именно из выбранного loader/driver.
-3. До создания D3D9 device вызывает dxvkAndroidSetInstanceProcAddr(gipa).
+3. До создания D3D9 device вызывает dxvkAndroidSetInstanceProcAddr(gipa). Этот вызов выбирает `DXVK_WSI_DRIVER=Android` и публикует указатель с release/acquire-синхронизацией.
 4. Не выгружает библиотеку Vulkan, пока DXVK использует указатели функций.
 5. Передаёт тот же loader во все последующие device/swapchain lifecycle операции.
 
@@ -51,8 +51,9 @@ target_link_libraries(game_native PRIVATE
 - При уничтожении окна вызовите dxvkAndroidSetWindow(nullptr).
 - Не уничтожайте Surface/ANativeWindow, пока DXVK ещё выполняет present.
 - Передавайте размеры и события resize через game D3D9 bridge; не меняйте окно из произвольного render thread без синхронизации.
+- При создании Vulkan surface WSI удерживает отдельную ссылку на `ANativeWindow`, но не держит mutex окна во время вызова `vkCreateAndroidSurfaceKHR`; это важно для драйверов, которые выполняют обратные вызовы во время создания surface.
 
-WSI backend использует DXVK WsiDriver interface 2.6.2 и VK_KHR_android_surface. Режим WSI — Android.
+WSI backend использует DXVK WsiDriver interface 2.6.2 и VK_KHR_android_surface. Режим WSI — Android. Диагностические сообщения пишутся в Android logcat с тегом `DXVK-Android-WSI`: передача окна, loader GIPA, размеры буфера и результат `vkCreateAndroidSurfaceKHR`.
 
 ## Инициализация
 
@@ -116,6 +117,10 @@ HWND hwnd = reinterpret_cast<HWND>(dxvkAndroidGetWindowHandle());
 ~~~
 
 Фрагмент показывает только порядок операций. Владелец render thread обязан синхронизировать teardown и не освобождать loader до завершения всех Vulkan вызовов.
+
+## Consumers
+
+Far Cry 3 branch `DXVK_2.6.2` consumes the shared WSI source from this repository at pinned revision `b7d256744e75eba48c05666eb5cf4c5e2960bb4c`. The game-specific D3D9 bridge loads the isolated DXVK 2.6.2 shared library and resolves the same `dxvkAndroid*` C ABI declared by `android/native/wsi_android.h`; DXVK 1.9.2b remains isolated and unchanged.
 
 ## Smoke APK и device acceptance
 
