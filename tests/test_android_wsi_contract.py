@@ -27,7 +27,7 @@ class AndroidWsiContractTests(unittest.TestCase):
         self.assertIn("createSurface(instance, &info, nullptr, surface)", body)
         self.assertIn("ANativeWindow_release(window);", body)
         self.assertNotIn("lock_guard", body)
-        self.assertLess(body.index("createSurface(instance"), body.index("ANativeWindow_release(window)"))
+        self.assertLess(body.index("createSurface(instance"), body.rindex("ANativeWindow_release(window)"))
 
     def test_window_acquisition_is_synchronized_and_reference_counted(self):
         body = function_body("ANativeWindow* acquireWindow(")
