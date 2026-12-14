@@ -58,6 +58,7 @@ Native package has not yet been tested in a game on Android; the manifest correc
 ## Документация
 
 - [Нативный Android target](docs/NATIVE_ANDROID.md)
+- [Миграция игровых портов на SDK 2.6.2](docs/MIGRATION_NATIVE.md)
 - [Проектирование Android adapter](docs/ADAPTER_DESIGN.md)
 - [Архитектура](docs/ARCHITECTURE.md)
 - [Сборка DXVK 2.6.2](docs/BUILD.md)
