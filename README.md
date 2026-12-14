@@ -1,85 +1,65 @@
 # DXVK-Android
 
-**Универсальная Android-интеграция DXVK для Windows-игр, запускаемых через Wine/совместимые среды.**
+**Универсальная native-сборка DXVK 2.6.2 для Android ARM64 recompiler-портов.**
 
 [English](README.en.md) · [Документация](docs/README.md) · [Roadmap](ROADMAP.md)
 
-> **Текущий этап: Foundation / DXVK 2.6.2.** Репозиторий пока содержит документацию и воспроизводимую CI-сборку upstream DXVK. Готовые Android-совместимые бинарные файлы и совместимость с конкретными устройствами не заявляются до прохождения тестов.
+> **Текущий этап:** native Android port DXVK 2.6.2. Игровые порты используют DXVK native 1.9.2b как статическую D3D9/Vulkan библиотеку. Windows PE DLL x86/x64 уже собираются отдельно в CI, но не заменяют native Android library.
 
 ## Цель
 
-Сделать один сопровождаемый набор DXVK DLL и интеграционных инструментов, который можно подключать к разным Android-проектам без копирования и форка DXVK в каждом игровом репозитории.
+Вынести общий DXVK native source, Android WSI, Vulkan loader bridge, ARM64 portability fixes и сборочные сценарии из отдельных игровых репозиториев в один сопровождаемый проект. FC2, FC3 и Assassin's Creed должны использовать одну закреплённую версию DXVK и общий набор Android-патчей, а игровой код и D3D9 recompiler bridge должны оставаться в соответствующих игровых репозиториях.
 
-Проект ориентирован на ARM64 Android-устройства, где Windows-игры запускаются через Wine или совместимый runtime и используют Vulkan-драйвер Android (например, Turnip/Freedreno либо системный драйвер).
+## Исходная интеграция
 
-## Базовая версия
+В репозиториях [Far Cry 2](https://github.com/Snap888/far-cry-2-android), [Far Cry 3](https://github.com/Snap888/far-cry-3-android) и [Assassin's Creed](https://github.com/Snap888/assassins-creed-android) обнаружен одинаковый подход:
 
-| Компонент | Значение |
+- gfx/dxvk9 собирает DXVK native 1.9.2b как static library;
+- используется DXVK_NATIVE, D3D9, DXVK core, DXSO и Vulkan;
+- android_wsi.cpp связывает DXVK с ANativeWindow;
+- launcher выбирает Vulkan driver и передаёт vkGetInstanceProcAddr;
+- source revision фиксируется полным Git SHA, подготовка и генерация shaders выполняются отдельно.
+
+Эта архитектура является основной целью DXVK-Android.
+
+## Версия и артефакты
+
+| Target | Статус |
 |---|---|
-| Upstream | [doitsujin/dxvk](https://github.com/doitsujin/dxvk) |
-| Версия | **2.6.2** |
-| Tag | `v2.6.2` |
-| Upstream commit | `9d6f54a` |
-| Основная архитектура | Windows ARM64 Android host + x86/x64 guest через Wine/эмуляцию |
-| DXVK API | D3D8/9/10/11 → Vulkan; DXGI |
-| Состояние Android-порта | Требует проверки; upstream не заявляет официальную поддержку Android |
+| Upstream DXVK 2.6.2 | Закреплён tag v2.6.2, commit prefix 9d6f54a |
+| Native Android ARM64 static D3D9 library | Основная цель; Android WSI/loader/ARM64 port ещё разрабатывается |
+| Windows PE DLL x86/x64 | Дополнительная сборка; CI run #9 успешно собрал и провалидировал оба варианта |
 
-DXVK 2.6.2 — maintenance-релиз, не требующий новых Vulkan-функций относительно 2.6.1. Это не означает, что любой Android Vulkan-драйвер или Wine runtime совместимы с ним.
+**Важно:** Windows PE DLL для Wine и native Android static library — разные артефакты. Windows DLL нельзя использовать как замену libdxvk в текущем recompiler D3D9 bridge.
 
-## Что входит в проект
+## План native build
 
-- Зафиксированный upstream source revision.
-- CI-сборка Windows DLL (x64 и x86) из исходников DXVK.
-- Проверка состава и архитектуры артефактов.
-- Общие правила конфигурации, логирования и изоляции кэшей.
-- SDK-контракт для игровых Android-проектов.
-- Матрица совместимости и воспроизводимые тесты.
-- Документация на русском и английском языках.
+1. Pin upstream v2.6.2 и submodules.
+2. Перенести Android WSI на WsiDriver API DXVK 2.6.2.
+3. Добавить безопасный Vulkan loader import через launcher-provided vkGetInstanceProcAddr.
+4. Выделить только необходимые ARM64 portability patches.
+5. Собирать D3D9 + DXSO + DXVK core как ARM64 static library через Android NDK.
+6. Генерировать и валидировать встроенные SPIR-V shaders.
+7. Проверять ABI, symbols, manifest и SHA-256.
+8. Интегрировать единый пакет в FC2/FC3/AC через тонкие game-specific адаптеры.
+9. Проверить загрузку, Vulkan device, present, повторный запуск и игровые сцены на реальном устройстве.
 
-## Что не входит в обещания проекта
+## Границы ответственности
 
-- Это не самостоятельный Vulkan-драйвер.
-- Это не Android-native D3D runtime: обычные DLL DXVK предназначены для Wine/Windows ABI.
-- Turnip, Freedreno и vendor Vulkan drivers не поставляются вместе с DXVK.
-- Наличие ARM64 Android не гарантирует запуск x86/x64 Windows DLL: необходим совместимый Wine/box86/box64 или другой слой трансляции.
-- Нельзя считать сборку рабочей на устройстве без теста запуска игры и проверки изображения, звука, стабильности и логов.
+Общий проект не включает игровой код, HUD, настройки управления, frame generation, сохранения или установку Turnip/Freedreno. Vulkan driver остаётся внешней зависимостью. Каждый игровой порт отвечает за ANativeWindow, lifecycle, Vulkan loader handoff и свой D3D9 bridge.
 
-## Быстрый старт
+## Документация
 
-1. Откройте [Releases](https://github.com/Snap888/DXVK-Android/releases) или Actions artifacts.
-2. Выберите сборку DXVK 2.6.2 с нужной архитектурой гостевого процесса.
-3. Проверьте SHA-256 и распакуйте DLL.
-4. Установите DLL в соответствующий Wine prefix/каталог игры согласно документации используемого runtime.
-5. Включите логирование и HUD только на время диагностики.
-6. Проверьте фактический DXVK log и Vulkan device в логах.
+- [Нативный Android target](docs/NATIVE_ANDROID.md)
+- [Проектирование Android adapter](docs/ADAPTER_DESIGN.md)
+- [Архитектура](docs/ARCHITECTURE.md)
+- [Сборка DXVK 2.6.2](docs/BUILD.md)
+- [Интеграция](docs/INTEGRATION.md)
+- [Конфигурация](docs/CONFIGURATION.md)
+- [Тестирование](docs/TESTING.md)
+- [Совместимость](docs/COMPATIBILITY.md)
+- [Roadmap](ROADMAP.md)
 
-Подробно: [Сборка](docs/BUILD.md), [Android runtime](docs/ANDROID_RUNTIME.md), [Интеграция](docs/INTEGRATION.md), [Конфигурация](docs/CONFIGURATION.md), [Чек-лист подключения игровых портов](docs/PORTING_CHECKLIST.md), [Диагностика](docs/TROUBLESHOOTING.md).
+## Лицензии
 
-## Структура
-
-```
-.
-├── .github/workflows/       # CI build & validation
-├── config/                  # общие профили конфигурации
-├── docs/                    # техническая документация RU/EN
-├── scripts/                 # сборка, упаковка, проверка
-├── manifests/               # версии, hashes, метаданные
-├── tests/                   # проверки пакета и smoke tests
-├── README.md
-├── README.en.md
-└── ROADMAP.md
-```
-
-## Принцип интеграции
-
-Игра не должна собирать DXVK самостоятельно. Проект-потребитель фиксирует версию пакета и интегрирует его через небольшой адаптер. Конфигурация, логи и кэш каждого приложения должны быть изолированы.
-
-## Лицензирование
-
-DXVK распространяется под лицензиями, указанными upstream. Производные бинарные пакеты должны сохранять upstream license notices и соответствующие исходные материалы/ссылки. См. [LICENSES.md](LICENSES.md).
-
-## Источники
-
-- [Официальный DXVK](https://github.com/doitsujin/dxvk)
-- [DXVK v2.6.2 release](https://github.com/doitsujin/dxvk/releases/tag/v2.6.2)
-- [Официальные инструкции по сборке](https://github.com/doitsujin/dxvk/blob/v2.6.2/README.md)
+DXVK использует zlib license. Android-адаптации и дополнительные компоненты должны сохранять upstream notices и собственные лицензии. См. [LICENSES.md](LICENSES.md).
