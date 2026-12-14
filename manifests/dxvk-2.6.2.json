@@ -7,5 +7,5 @@
   "guest_architectures": ["x86", "x64"],
   "apis": ["D3D8", "D3D9", "D3D10", "D3D11", "DXGI"],
   "android_runtime_tested": false,
-  "status": "source-pinned; CI build pending"
+  "status": "source-pinned; CI build in progress"
 }
