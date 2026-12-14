@@ -20,7 +20,7 @@
 - [x] SPIR-V shader generation и validation.
 - [x] CI NDK build и manifest.
 - [x] CMake consumer link smoke test с --no-undefined.
-- [ ] Device smoke test: load library, create Vulkan device, present frame.
+- [x] Build signed NativeActivity smoke APK for Android ARM64.\n- [ ] Device smoke test: install APK, load library, create Vulkan device, present frame.
 
 ## Phase 2 — Shared package and game adapters
 
