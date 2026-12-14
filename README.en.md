@@ -58,6 +58,7 @@ The native package has not yet been tested inside a game on an Android device; t
 ## Documentation
 
 - [Native Android target](docs/NATIVE_ANDROID.en.md)
+- [Game-port migration to SDK 2.6.2](docs/MIGRATION_NATIVE.en.md)
 - [Android adapter design](docs/ADAPTER_DESIGN.en.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Build guide](docs/BUILD.md)
