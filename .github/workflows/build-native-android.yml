@@ -9,6 +9,7 @@ on:
       - "android/native/**"
       - "scripts/prepare_native_android.py"
       - "scripts/validate_native_package.py"
+      - "scripts/package_native_android.py"
       - "manifests/**"
   pull_request:
     paths:
@@ -99,10 +100,18 @@ jobs:
           NDK="$ANDROID_HOME/ndk/27.3.13750724"
           python3 scripts/validate_native_package.py --directory package/native/lib --readelf "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf" --manifest package/native/manifest.json
 
+      - name: Finalize relocatable Android SDK package
+        run: python3 scripts/package_native_android.py --package-root package/native --upstream upstream
+
+      - name: Validate final SDK package and checksums
+        run: |
+          NDK="$ANDROID_HOME/ndk/27.3.13750724"
+          python3 scripts/validate_native_package.py --directory package/native/lib --readelf "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf" --manifest package/native/manifest.json --verify
+
       - name: Upload native Android artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dxvk-native-2.6.2-android-arm64
+          name: dxvk-native-2.6.2-android-arm64-r2
           path: package/native/
           if-no-files-found: error
           retention-days: 30
