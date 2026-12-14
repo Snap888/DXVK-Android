@@ -8,6 +8,7 @@
 - [Интеграция в игру](INTEGRATION.md)
 - [Конфигурация DXVK 2.6.2](CONFIGURATION.md)
 - [Черновик SDK-контракта](SDK_CONTRACT.md)
+- [Чек-лист подключения игрового порта](PORTING_CHECKLIST.md)
 - [Совместимость](COMPATIBILITY.md)
 - [Тестирование и критерии готовности](TESTING.md)
 - [Диагностика](TROUBLESHOOTING.md)
