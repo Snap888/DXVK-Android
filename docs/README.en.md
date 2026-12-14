@@ -1,6 +1,7 @@
 # DXVK-Android documentation
 
 - [Architecture](ARCHITECTURE.md)
+- [Native Android DXVK target](NATIVE_ANDROID.en.md)
 - [Build DXVK 2.6.2](BUILD.md)
 - [Android runtime model](ANDROID_RUNTIME.en.md)
 - [Game integration](INTEGRATION.md)
