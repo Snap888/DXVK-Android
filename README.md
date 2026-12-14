@@ -4,7 +4,7 @@
 
 [English](README.en.md) · [Документация](docs/README.md) · [Roadmap](ROADMAP.md)
 
-> **Текущий этап:** native Android ARM64 SDK revision 3 собран и прошёл CMake consumer link test и проверку пакета. Android runtime/game tests ещё не выполнялись. Windows PE DLL x86/x64 собираются отдельно и не заменяют native Android library.
+> **Текущий этап:** native Android ARM64 SDK revision 3 собран и прошёл четыре unit tests валидатора, CMake consumer link и финальную проверку пакета в [CI run #37](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730). Android runtime/game tests ещё не выполнялись. Windows PE DLL x86/x64 собираются отдельно и не заменяют native Android library.
 
 ## Цель
 
@@ -51,7 +51,7 @@
 ## CI artifacts
 - [Android runtime smoke APK](https://github.com/Snap888/DXVK-Android/actions/runs/49345127264/artifacts/16786411912) — подписанный APK для проверки system Vulkan loader, D3D9 device и present на ARM64 устройстве.
 
-- [Native Android ARM64 build run #34](https://github.com/Snap888/DXVK-Android/actions/runs/49342251297) — package revision 3, ARM64/SHA validation, CMake consumer link and final package verification passed. Artifact: `dxvk-native-2.6.2-android-arm64-r3`. [Versioned preview bundle](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30-day CI artifact).
+- [Native Android ARM64 build run #37](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730) — package revision 3, ARM64/SHA validation, CMake consumer link and final package verification passed. Artifact: [dxvk-native-2.6.2-android-arm64-r3](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730/artifacts/16787573543). [Versioned preview bundle](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30-day CI artifact).
 - [Windows x86/x64 build run #48](https://github.com/Snap888/DXVK-Android/actions/runs/49345127419) — both PE DLL architectures passed.
 
 Native package has not yet been tested in a game on Android; the manifest correctly records `runtime_tested: false`.
