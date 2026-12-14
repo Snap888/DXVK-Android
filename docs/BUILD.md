@@ -67,3 +67,8 @@ meson install -C build.w32 --skip-subprojects
 - SHA-256;
 - build log;
 - отметкой, что runtime-тест на Android пройден или ещё не выполнялся.
+
+
+## Подтверждённая CI-сборка
+
+GitHub Actions run #9 (commit `562ca5db894ad250952181c8741e1d2ae355f9e7`) успешно завершил x86 и x64 cross-build, проверку набора DLL, PE machine type и SHA-256, а также загрузил оба артефакта. Это подтверждение сборки и структуры пакета, но не проверки запуска DLL в Android runtime. Артефакты CI имеют срок хранения 30 дней; для постоянного распространения требуется versioned release.
