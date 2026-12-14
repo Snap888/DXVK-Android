@@ -21,6 +21,7 @@ on:
       - "scripts/validate_native_package.py"
       - "scripts/package_native_android.py"
       - "tests/native-link-smoke/**"
+      - "tests/test_validate_native_package.py"
       - "manifests/**"
 
 permissions:
