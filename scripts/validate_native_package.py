@@ -61,7 +61,8 @@ def main():
         root = args.directory.parent
         required_files = [
             root / "manifest.json",
-            root / "README.md",\n            root / "README.en.md",
+            root / "README.md",
+            root / "README.en.md",
             root / "include/dxvk-android/wsi_android.h",
             root / "lib/pkgconfig/dxvk-d3d9.pc",
             root / "lib/cmake/DXVKAndroid/DXVKAndroidConfig.cmake",
