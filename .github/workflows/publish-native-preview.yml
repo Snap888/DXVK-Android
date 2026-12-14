@@ -1,0 +1,79 @@
+name: Publish native Android preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - publish/android-preview-r3
+    paths:
+      - "release/preview-r3-trigger.md"
+      - ".github/workflows/publish-native-preview.yml"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    name: Publish Android ARM64 preview
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout source at validated build revision
+        uses: actions/checkout@v4
+        with:
+          ref: d186bc7e931459d987099fdcc0eea134c0c9513e
+
+      - name: Download validated CI artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dxvk-native-2.6.2-android-arm64-r3
+          repository: Snap888/DXVK-Android
+          run-id: 49340929293
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dist/package
+
+      - name: Verify preview manifest and archive
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("dist/package/manifest.json").read_text())
+          assert manifest["package_revision"] == 3
+          assert manifest["target"] == "android-arm64-v8a"
+          assert manifest["runtime_tested"] is False
+          assert manifest["upstream_commit"] == "9d6f54a1ade20d1d27dd421024717a636f3d8c68"
+          for entry in manifest["libraries"]:
+              path = Path("dist/package/lib") / entry["file"]
+              assert path.is_file() and path.stat().st_size == entry["size"]
+          PY
+          cd dist/package
+          zip -qr ../dxvk-native-2.6.2-android-arm64-r3.zip .
+          cd ..
+          sha256sum dxvk-native-2.6.2-android-arm64-r3.zip > dxvk-native-2.6.2-android-arm64-r3.zip.sha256
+          test -s dxvk-native-2.6.2-android-arm64-r3.zip
+          test -s dxvk-native-2.6.2-android-arm64-r3.zip.sha256
+
+      - name: Publish prerelease
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.6.2-android-preview.3
+          target_commitish: d186bc7e931459d987099fdcc0eea134c0c9513e
+          name: DXVK 2.6.2 Android ARM64 Preview 3
+          prerelease: true
+          draft: false
+          generate_release_notes: false
+          fail_on_unmatched_files: true
+          body: |
+            Native Android ARM64 SDK preview built from upstream DXVK 2.6.2.
+
+            Validation passed:
+            - NDK 27.3.13750724 build for arm64-v8a (Android API 26)
+            - Seven AArch64 static archives and SHA-256 manifest
+            - CMake consumer link with --no-undefined
+            - Relocatable CMake and pkg-config package metadata
+            - RU/EN package guides and upstream/project license notices
+
+            **Runtime status:** not yet tested on a physical Android device or inside FC2, FC3, or Assassin's Creed. This is a preview SDK, not a compatibility guarantee.
+          files: |
+            dist/dxvk-native-2.6.2-android-arm64-r3.zip
+            dist/dxvk-native-2.6.2-android-arm64-r3.zip.sha256
