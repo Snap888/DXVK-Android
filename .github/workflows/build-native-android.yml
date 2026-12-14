@@ -106,6 +106,13 @@ jobs:
       - name: Finalize relocatable Android SDK package
         run: python3 scripts/package_native_android.py --package-root package/native --upstream upstream
 
+      - name: Validate relocatable pkg-config interface
+        run: |
+          export PKG_CONFIG_PATH="$GITHUB_WORKSPACE/package/native/lib/pkgconfig"
+          pkg-config --validate dxvk-d3d9
+          pkg-config --cflags --libs dxvk-d3d9
+          test "$(realpath "$(pkg-config --variable=prefix dxvk-d3d9)")" = "$(realpath package/native)"
+
       - name: Link test Android CMake consumer
         run: |
           NDK="$ANDROID_HOME/ndk/27.3.13750724"
