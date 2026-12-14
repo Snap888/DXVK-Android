@@ -1,0 +1,9 @@
+/build/
+/out/
+/dist/
+/package/
+/upstream/
+*.log
+__pycache__/
+*.pyc
+.DS_Store
