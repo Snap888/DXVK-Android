@@ -1,0 +1,106 @@
+name: Build DXVK Native Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-native-android.yml"
+      - "android/native/**"
+      - "scripts/prepare_native_android.py"
+      - "scripts/validate_native_package.py"
+      - "manifests/**"
+  pull_request:
+    paths:
+      - ".github/workflows/build-native-android.yml"
+      - "android/native/**"
+      - "scripts/prepare_native_android.py"
+      - "scripts/validate_native_package.py"
+      - "manifests/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dxvk-native-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Native ARM64
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout DXVK-Android
+        uses: actions/checkout@v4
+
+      - name: Install host build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ca-certificates git python3 meson ninja-build pkg-config glslang-tools spirv-tools
+
+      - name: Install Android NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install pinned NDK
+        run: |
+          sdkmanager "ndk;27.3.13750724"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.3.13750724" >> "$GITHUB_ENV"
+
+      - name: Create Android ARM64 Meson cross file
+        run: |
+          NDK="$ANDROID_HOME/ndk/27.3.13750724"
+          TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          test -x "$TOOLCHAIN/aarch64-linux-android26-clang"
+          cat > build-android-arm64.txt <<EOF
+          [binaries]
+          c = '$TOOLCHAIN/aarch64-linux-android26-clang'
+          cpp = '$TOOLCHAIN/aarch64-linux-android26-clang++'
+          ar = '$TOOLCHAIN/llvm-ar'
+          strip = '$TOOLCHAIN/llvm-strip'
+
+          [host_machine]
+          system = 'android'
+          cpu_family = 'aarch64'
+          cpu = 'aarch64'
+          endian = 'little'
+
+          [properties]
+          needs_exe_wrapper = true
+          EOF
+
+      - name: Checkout pinned upstream DXVK 2.6.2
+        run: |
+          git clone --recursive --branch v2.6.2 --depth 1 https://github.com/doitsujin/dxvk.git upstream
+          test "$(git -C upstream rev-parse HEAD)" = "9d6f54a1ade20d1d27dd421024717a636f3d8c68"
+          git -C upstream submodule status
+
+      - name: Apply Android-native WSI and loader patches
+        run: python3 scripts/prepare_native_android.py upstream
+
+      - name: Configure native ARM64 build
+        run: |
+          meson setup --cross-file build-android-arm64.txt --buildtype release --prefix "$GITHUB_WORKSPACE/package/native" -Dnative_sdl2=disabled -Dnative_sdl3=disabled -Dnative_glfw=disabled upstream/build.android upstream
+
+      - name: Build native DXVK D3D9
+        run: ninja -C upstream/build.android
+
+      - name: Install static libraries
+        run: meson install -C upstream/build.android --skip-subprojects
+
+      - name: Package Android WSI bridge header
+        run: |
+          mkdir -p package/native/include/dxvk-android
+          cp android/native/wsi_android.h package/native/include/dxvk-android/
+
+      - name: Validate ARM64 static archives
+        run: |
+          NDK="$ANDROID_HOME/ndk/27.3.13750724"
+          python3 scripts/validate_native_package.py --directory package/native/lib --readelf "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf" --manifest package/native/manifest.json
+
+      - name: Upload native Android artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dxvk-native-2.6.2-android-arm64
+          path: package/native/
+          if-no-files-found: error
+          retention-days: 30
