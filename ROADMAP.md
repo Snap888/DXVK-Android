@@ -2,25 +2,27 @@
 
 ## Phase 0 — Documentation and baseline
 
-- [x] Создать структуру документации.
-- [x] Зафиксировать DXVK 2.6.2 / upstream tag.
-- [x] Описать архитектуру, сборку, интеграцию и тестирование.
-- [ ] Проверить точный upstream commit и build requirements в CI.
+- [x] Создать структуру документации RU/EN.
+- [x] Зафиксировать upstream DXVK 2.6.2 tag и commit prefix.
+- [x] Описать архитектуру, Android runtime, сборку, интеграцию и тестирование.
+- [x] Подготовить черновик SDK-контракта и правила конфигурации.
+- [ ] Успешно завершить CI cross-build x86/x64.
 
 ## Phase 1 — Reproducible package
 
 - [ ] CI cross-build x64.
 - [ ] CI cross-build x86.
 - [ ] PE architecture validation.
-- [ ] DLL manifest + SHA-256.
-- [ ] Release ZIP layout and notices.
+- [ ] Полный DLL manifest + SHA-256.
+- [ ] Release package layout and upstream notices.
+- [ ] Reproducible build metadata.
 
 ## Phase 2 — Android runtime adapter
 
 - [ ] Исследовать runtime interfaces в Far Cry 2 / Far Cry 3 / Assassin's Creed Android.
 - [ ] Выделить независимый install/rollback adapter.
 - [ ] Изолировать config/log/cache per game.
-- [ ] Описать version selection API.
+- [ ] Реализовать package validation и atomic activation.
 - [ ] Не переносить game-specific пути в общий слой.
 
 ## Phase 3 — Device compatibility
@@ -40,6 +42,6 @@
 - [ ] Android device test records.
 - [ ] Stable release policy.
 
-## Initial target
+## Initial milestone
 
-Первый функциональный milestone: получить валидные DXVK 2.6.2 x86/x64 DLL, упаковать их с manifest и проверить загрузку в одном реальном Android Wine runtime. До этого не заявлять универсальную Android-совместимость.
+Получить валидные DXVK 2.6.2 x86/x64 DLL, упаковать их с manifest и проверить загрузку в одном реальном Android Wine runtime. До этого не заявлять универсальную Android-совместимость.
