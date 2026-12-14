@@ -30,7 +30,7 @@
 - [ ] Тонкие game-specific adapters без копирования DXVK source.
 - [ ] Per-game config/log/cache separation.
 - [ ] Versioned package selection and rollback.
-- [ ] Документировать миграцию с native 1.9.2b на 2.6.2.
+- [x] Документировать миграцию с native 1.9.2b на 2.6.2.
 
 ## Phase 3 — Device compatibility
 
@@ -44,7 +44,7 @@
 
 ## Phase 4 — Release
 
-- [ ] Native Android ARM64 preview archive + checksums.
+- [x] Versioned native Android ARM64 preview bundle + checksums uploaded as a 30-day Actions artifact (not a permanent release).
 - [ ] Source patch set and reproducible build metadata.
 - [ ] Stable integration API.
 - [ ] Device test records and known-issues list.
@@ -58,7 +58,7 @@
 
 ## Current truth
 
-Windows CI run #19 proves PE x86/x64 cross-compilation. Native Android CI run #30 proves the ARM64 build, archive hashes, CMake consumer link and package metadata. Neither proves Android device/game runtime compatibility.
+Windows CI run #48 proves PE x86/x64 cross-compilation and package validation. Native Android CI run #34 proves the ARM64 build, archive hashes, CMake consumer link and package metadata. Native validator unit tests are included in the latest native workflow run. The installable smoke APK CI run #3 proves APK packaging only. None of these prove Android device/game runtime compatibility.
 
 
 ## Native Android ARM64 progress
