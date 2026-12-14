@@ -72,3 +72,22 @@ meson install -C build.w32 --skip-subprojects
 ## Подтверждённая CI-сборка
 
 GitHub Actions run #9 (commit `562ca5db894ad250952181c8741e1d2ae355f9e7`) успешно завершил x86 и x64 cross-build, проверку набора DLL, PE machine type и SHA-256, а также загрузил оба артефакта. Это подтверждение сборки и структуры пакета, но не проверки запуска DLL в Android runtime. Артефакты CI имеют срок хранения 30 дней; для постоянного распространения требуется versioned release.
+
+
+## Native Android ARM64 build (primary target)
+
+Native Android build uses upstream v2.6.2 and the project patcher:
+
+```bash
+git clone --recursive --branch v2.6.2 https://github.com/doitsujin/dxvk.git upstream
+python3 scripts/prepare_native_android.py upstream
+meson setup --cross-file build-android-arm64.txt --buildtype release --prefix "$PWD/package/native" -Dlibdir=lib upstream/build.android upstream
+ninja -C upstream/build.android
+meson install -C upstream/build.android --skip-subprojects
+```
+
+The cross file must point to the Android NDK ARM64 API-level clang wrappers and declare host machine system=android, cpu_family=aarch64. The current CI pins NDK 27.3.13750724 and Android API 26. The native patcher rejects any upstream commit other than the full v2.6.2 commit recorded in the script.
+
+The resulting package is a set of static archives: D3D9, DXSO, DXVK core, Vulkan common, SPIR-V, utilities and Android WSI. The consumer links the complete archive set as one group; do not copy only the top-level D3D9 archive. See [Native Android integration contract](INTEGRATION_NATIVE.md).
+
+Windows PE x86/x64 builds remain a separate secondary target and are described in the sections above.
