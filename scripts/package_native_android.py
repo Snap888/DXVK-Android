@@ -12,6 +12,77 @@ LIBRARIES = [
     "libspirv.a", "libutil.a", "libwsi.a",
 ]
 
+README_RU = """# DXVK 2.6.2 — нативный пакет Android ARM64
+
+Цель: Android arm64-v8a, минимальный API 26. Исходник: doitsujin/dxvk v2.6.2.
+Пакет содержит статические библиотеки и Android WSI bridge. Это не Windows PE DLL
+и не Vulkan-драйвер.
+
+## Состав
+
+- lib/libdxvk_d3d9.a — реализация Direct3D 9
+- lib/libdxso.a — транслятор шейдеров
+- lib/libdxvk.a — ядро DXVK
+- lib/libvkcommon.a — Vulkan loader helpers
+- lib/libspirv.a, lib/libutil.a — общие зависимости
+- lib/libwsi.a — Android WSI и ANativeWindow bridge
+- include/dxvk — заголовки Direct3D/DXVK
+- include/dxvk-android/wsi_android.h — публичный Android bridge API
+- lib/pkgconfig/dxvk-d3d9.pc — relocatable pkg-config
+- lib/cmake/DXVKAndroid/DXVKAndroidConfig.cmake — CMake target
+- manifest.json — архитектуры, версии и SHA-256 архивов
+- share/licenses — лицензии upstream и проекта
+
+## Подключение через CMake
+
+Для Android cross-toolchain укажи путь к package config напрямую:
+
+```cmake
+set(DXVKAndroid_DIR "/path/to/dxvk-native/lib/cmake/DXVKAndroid")
+find_package(DXVKAndroid CONFIG REQUIRED)
+target_link_libraries(game_native PRIVATE DXVK::D3D9)
+```
+
+Цель DXVK::D3D9 подключает полный набор статических архивов как linker group,
+Android system libraries и include directories. Используй совместимый Android NDK.
+
+## Android bridge
+
+До создания первого D3D9 device launcher передаёт DXVK Vulkan entrypoint
+выбранного loader и действующее Android окно:
+
+```cpp
+#include <dxvk-android/wsi_android.h>
+
+dxvkAndroidSetInstanceProcAddr(selectedLoaderGipa);
+dxvkAndroidSetWindow(nativeWindow);
+// Только после этого создавай DXVK-backed D3D9 device.
+```
+
+При замене окна вызови dxvkAndroidSetWindow(newWindow). Перед уничтожением окна
+останови present и вызови dxvkAndroidSetWindow(nullptr). Не выгружай Vulkan
+loader, пока DXVK использует его function pointers.
+
+ANativeWindow reference остаётся у вызывающей стороны; DXVK удерживает свою
+ссылку. dxvkAndroidGetWindowHandle() возвращает HWND-compatible handle для
+существующего recompiler bridge. dxvkAndroidSetRenderSize(w, h) меняет геометрию
+буфера; нулевые размеры восстанавливают native geometry.
+
+## Требования и ограничения
+
+Пакет предназначен только для ARM64. Используй все архивы одной package revision.
+CMake и pkg-config передают полный набор зависимостей. Не смешивай архивы из
+разных CI runs.
+
+Игровой порт отвечает за D3D9 recompiler bridge, ANativeWindow lifecycle,
+выбор Vulkan loader/driver, конфигурацию и логи. Turnip/Freedreno и системный
+Vulkan driver поставляются отдельно.
+
+Проверка архитектуры и SHA-256 подтверждает сборку и целостность файлов, но не
+совместимость с реальным устройством. Отдельно проверяются Vulkan instance/device,
+Android surface/swapchain, первый present, resize, rotation, teardown и relaunch.
+"""
+
 README = """# DXVK 2.6.2 — Android ARM64 native package
 
 Target: Android arm64-v8a, minimum API 26. Upstream: doitsujin/dxvk v2.6.2.
@@ -161,12 +232,12 @@ set(DXVKAndroid_FOUND TRUE)
     project_licenses = project / "LICENSES.md"
     if project_licenses.is_file():
         shutil.copy2(project_licenses, license_dir / "PROJECT-LICENSES.md")
-    (root / "README.md").write_text(README, encoding="utf-8")
+    (root / "README.md").write_text(README_RU, encoding="utf-8")\n    (root / "README.en.md").write_text(README, encoding="utf-8")
 
     manifest_path = root / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest.update({
-        "package_revision": 2,
+        "package_revision": 2,\n        "package_readme_languages": ["ru", "en"],
         "project_commit": os.environ.get("GITHUB_SHA", "local-build"),
         "minimum_android_api": 26,
         "ndk_version": "27.3.13750724",
