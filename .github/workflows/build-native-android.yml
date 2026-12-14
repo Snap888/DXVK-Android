@@ -125,7 +125,7 @@ jobs:
       - name: Upload native Android artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dxvk-native-2.6.2-android-arm64-r2
+          name: dxvk-native-2.6.2-android-arm64-r3
           path: package/native/
           if-no-files-found: error
           retention-days: 30
