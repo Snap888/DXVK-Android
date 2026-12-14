@@ -6,16 +6,19 @@
 - [x] Зафиксировать upstream DXVK 2.6.2 tag и commit prefix.
 - [x] Описать архитектуру, Android runtime, сборку, интеграцию и тестирование.
 - [x] Подготовить черновик SDK-контракта и правила конфигурации.
-- [ ] Успешно завершить CI cross-build x86/x64.
+- [x] CI cross-build x86 и x64 завершён успешно (run #9).
+- [x] Проверка состава DLL, PE architecture и SHA-256 завершена.
+- [x] Артефакты x86/x64 опубликованы в Actions.
 
 ## Phase 1 — Reproducible package
 
-- [ ] CI cross-build x64.
-- [ ] CI cross-build x86.
-- [ ] PE architecture validation.
-- [ ] Полный DLL manifest + SHA-256.
-- [ ] Release package layout and upstream notices.
-- [ ] Reproducible build metadata.
+- [x] CI cross-build x64.
+- [x] CI cross-build x86.
+- [x] PE architecture validation.
+- [x] DLL manifest + SHA-256 для каждого CI-артефакта.
+- [x] Package layout с upstream license notices.
+- [ ] Проверка воспроизводимости бинарных артефактов между независимыми запусками.
+- [ ] Версионированный GitHub Release с архивами и checksums.
 
 ## Phase 2 — Android runtime adapter
 
@@ -33,6 +36,7 @@
 - [ ] Vulkan capability reporting.
 - [ ] Swapchain/surface lifecycle tests.
 - [ ] Memory/performance profiling.
+- [ ] Реальный запуск Windows guest DLL в Android Wine runtime.
 
 ## Phase 4 — SDK and stable release
 
@@ -44,4 +48,4 @@
 
 ## Initial milestone
 
-Получить валидные DXVK 2.6.2 x86/x64 DLL, упаковать их с manifest и проверить загрузку в одном реальном Android Wine runtime. До этого не заявлять универсальную Android-совместимость.
+Получены и валидированы DXVK 2.6.2 x86/x64 Windows PE DLL в CI. Следующий milestone — подготовить версионированный пакет с checksums, затем интегрировать адаптер в один Android Wine runtime и проверить запуск на устройстве. Универсальная Android-совместимость не заявляется до прохождения device tests.
