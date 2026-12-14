@@ -26,7 +26,7 @@ target_link_libraries(game_native PRIVATE
   "-Wl,--start-group"
   dxvk_d3d9 dxso dxvk vkcommon spirv util wsi
   "-Wl,--end-group"
-  android vulkan log dl
+  android log dl pthread
 )
 ```
 
@@ -89,3 +89,36 @@ WSI backend использует DXVK WsiDriver interface 2.6.2 и VK_KHR_androi
 ## Готовый SDK package
 
 Native artifact includes relocatable `pkg-config` metadata (`dxvk-d3d9.pc`) and a CMake config exporting `DXVK::D3D9`. Prefer `find_package(DXVKAndroid CONFIG REQUIRED)` and link `DXVK::D3D9`; it supplies the complete static archive group and Android system libraries. The package finalizer copies upstream/project license notices and a README. See `scripts/PACKAGE_NATIVE.md`.
+
+## Рекомендуемый lifecycle на Android
+
+1. Загрузить Vulkan loader выбранного драйвера.
+2. Получить `PFN_vkGetInstanceProcAddr` именно из этой библиотеки.
+3. При `APP_CMD_INIT_WINDOW` вызвать `dxvkAndroidSetInstanceProcAddr(gipa)` и `dxvkAndroidSetWindow(app->window)`.
+4. Получить HWND-compatible handle через `dxvkAndroidGetWindowHandle()`.
+5. Только после этого создавать D3D9 interface/device.
+6. На `APP_CMD_TERM_WINDOW`: остановить render thread, дождаться завершения `Present`, освободить D3D9 device/interface, вызвать `dxvkAndroidSetWindow(nullptr)`.
+7. Сбросить GIPA и выгрузить loader только после полного teardown DXVK. При новом окне повторить инициализацию; старый handle не переиспользовать.
+
+Минимальный фрагмент:
+
+~~~cpp
+void* loader = dlopen("libvulkan.so", RTLD_NOW | RTLD_LOCAL);
+auto gipa = reinterpret_cast<PFN_vkGetInstanceProcAddr>(
+    dlsym(loader, "vkGetInstanceProcAddr"));
+if (!gipa || !window)
+  return false;
+
+dxvkAndroidSetInstanceProcAddr(gipa);
+dxvkAndroidSetWindow(window);
+HWND hwnd = reinterpret_cast<HWND>(dxvkAndroidGetWindowHandle());
+// Теперь допустимо создавать D3D9 device.
+~~~
+
+Фрагмент показывает только порядок операций. Владелец render thread обязан синхронизировать teardown и не освобождать loader до завершения всех Vulkan вызовов.
+
+## Smoke APK и device acceptance
+
+[CI smoke APK](https://github.com/Snap888/DXVK-Android/actions/runs/49345127264/artifacts/16786411912) использует системный `libvulkan.so`, передаёт GIPA, создаёт D3D9 device и циклически выполняет Clear/Present. Инструкция установки и сбора logcat находится в [TESTING.md](TESTING.md).
+
+Smoke APK ещё не прошёл запуск на физическом устройстве. Он не проверяет custom Turnip injection и не доказывает совместимость FC2, FC3 или Assassin's Creed. Перед интеграцией в каждый порт отдельно проверять system Vulkan и поддерживаемые custom drivers.
