@@ -7,11 +7,13 @@ on:
     paths:
       - ".github/workflows/build-dxvk-2.6.2.yml"
       - "scripts/**"
+      - "tests/**"
       - "manifests/**"
   pull_request:
     paths:
       - ".github/workflows/build-dxvk-2.6.2.yml"
       - "scripts/**"
+      - "tests/**"
       - "manifests/**"
 
 permissions:
@@ -51,6 +53,9 @@ jobs:
           meson --version
           ninja --version
           ${{ matrix.compiler }} --version
+
+      - name: Test package validator
+        run: python3 -m unittest discover -s tests -v
 
       - name: Checkout pinned upstream DXVK
         env:
