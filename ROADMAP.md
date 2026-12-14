@@ -19,7 +19,8 @@
 - [x] D3D9 + DXSO + DXVK core static library для arm64-v8a.
 - [x] SPIR-V shader generation и validation.
 - [x] CI NDK build и manifest.
-- [x] CMake consumer link smoke test с --no-undefined.\n- [ ] Device smoke test: load library, create Vulkan device, present frame.
+- [x] CMake consumer link smoke test с --no-undefined.
+- [ ] Device smoke test: load library, create Vulkan device, present frame.
 
 ## Phase 2 — Shared package and game adapters
 
