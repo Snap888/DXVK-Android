@@ -28,6 +28,8 @@ jobs:
 
       - name: Install Android SDK tools
         uses: android-actions/setup-android@v3
+        with:
+          packages: ''
 
       - name: Install pinned NDK and APK build tools
         run: |
