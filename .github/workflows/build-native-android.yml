@@ -9,7 +9,8 @@ on:
       - "android/native/**"
       - "scripts/prepare_native_android.py"
       - "scripts/validate_native_package.py"
-      - "scripts/package_native_android.py"\n      - "tests/native-link-smoke/**"
+      - "scripts/package_native_android.py"
+      - "tests/native-link-smoke/**"
       - "manifests/**"
   pull_request:
     paths:
@@ -17,6 +18,8 @@ on:
       - "android/native/**"
       - "scripts/prepare_native_android.py"
       - "scripts/validate_native_package.py"
+      - "scripts/package_native_android.py"
+      - "tests/native-link-smoke/**"
       - "manifests/**"
 
 permissions:
