@@ -27,8 +27,8 @@ This is the primary target architecture for DXVK-Android.
 | Target | Status |
 |---|---|
 | Upstream DXVK 2.6.2 | Pinned to tag v2.6.2, commit prefix 9d6f54a |
-| Native Android ARM64 static D3D9 library | CI build and ARM64 archive validation passed; consumer link test is being added |
-| Windows PE DLL x86/x64 | Secondary build; CI run #9 successfully built and validated both variants |
+| Native Android ARM64 static D3D9 library | CI run #34 passed: seven AArch64 archives, SHA-256, CMake consumer link, relocatable pkg-config and final package verification; device runtime pending |
+| Windows PE DLL x86/x64 | CI run #48 successfully built and validated both PE architectures |
 
 **Important:** Windows PE DLLs for Wine and a native Android static library are different artifacts. Windows DLLs cannot replace the libdxvk library used by the current recompiler D3D9 bridge.
 
@@ -52,7 +52,7 @@ The shared project does not include game code, HUD, control settings, frame gene
 - [Android runtime smoke APK](https://github.com/Snap888/DXVK-Android/actions/runs/49345127264/artifacts/16786411912) — signed APK to test the system Vulkan loader, D3D9 device creation and present on an ARM64 device.
 
 - [Native Android ARM64 build run #34](https://github.com/Snap888/DXVK-Android/actions/runs/49342251297) — package revision 3, ARM64/SHA validation, CMake consumer link and final package verification passed. Artifact: `dxvk-native-2.6.2-android-arm64-r3`. [Versioned preview bundle](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30-day CI artifact).
-- [Windows x86/x64 build run #42](https://github.com/Snap888/DXVK-Android/actions/runs/49341878655) — both PE DLL architectures passed.
+- [Windows x86/x64 build run #48](https://github.com/Snap888/DXVK-Android/actions/runs/49345127419) — both PE DLL architectures passed.
 
 The native package has not yet been tested inside a game on an Android device; the manifest correctly records `runtime_tested: false`.
 
