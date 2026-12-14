@@ -1,0 +1,47 @@
+{
+  "package": "DXVK-Android-Native",
+  "upstream_repository": "https://github.com/doitsujin/dxvk",
+  "upstream_tag": "v2.6.2",
+  "upstream_commit": "9d6f54a1ade20d1d27dd421024717a636f3d8c68",
+  "package_revision": 3,
+  "target": "android-arm64-v8a",
+  "minimum_android_api": 26,
+  "ndk_version": "27.3.13750724",
+  "apis": ["D3D9", "DXSO", "DXVK", "Vulkan"],
+  "libraries": [
+    "libdxvk_d3d9.a",
+    "libdxso.a",
+    "libdxvk.a",
+    "libvkcommon.a",
+    "libspirv.a",
+    "libutil.a",
+    "libwsi.a"
+  ],
+  "package_interfaces": {
+    "cmake": "DXVKAndroid::DXVK::D3D9",
+    "pkg_config": "dxvk-d3d9",
+    "bridge_header": "include/dxvk-android/wsi_android.h",
+    "documentation": ["README.md", "README.en.md"]
+  },
+  "ci": {
+    "workflow": ".github/workflows/build-native-android.yml",
+    "run_id": 49340929293,
+    "run_number": 30,
+    "conclusion": "success",
+    "project_commit": "d186bc7e931459d987099fdcc0eea134c0c9513e",
+    "artifact_id": 16783297006,
+    "artifact_name": "dxvk-native-2.6.2-android-arm64-r3",
+    "validation": [
+      "AArch64 archive architecture",
+      "SHA-256 manifest",
+      "CMake consumer link with --no-undefined",
+      "CMake package metadata",
+      "pkg-config metadata",
+      "RU/EN package guides",
+      "upstream and project license notices"
+    ]
+  },
+  "android_runtime_tested": false,
+  "status": "native-build-package-validation-and-consumer-link-passed-runtime-pending",
+  "note": "This is an Android ARM64 static SDK, not Windows PE DLLs and not a Vulkan driver."
+}
