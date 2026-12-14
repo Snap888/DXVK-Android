@@ -8,23 +8,23 @@
 - [x] Отделить native Android target от Windows PE DLL target.
 - [x] CI cross-build Windows PE DLL x86/x64 и проверить состав, архитектуру, SHA-256.
 - [x] Добавить unit tests package validator; исправить ошибки фикстуры.
-- [ ] Перенести native Android WSI и Vulkan loader integration на upstream 2.6.2.
+- [x] Перенести native Android WSI и Vulkan loader integration на upstream 2.6.2.
 
 ## Phase 1 — Native Android 2.6.2
 
-- [ ] Зафиксировать полный upstream commit SHA и submodule revisions.
-- [ ] Android WSI backend на новом WsiDriver interface.
-- [ ] Vulkan loader injection через launcher-provided vkGetInstanceProcAddr.
-- [ ] ARM64 portability patches, отделённые от игровых изменений.
-- [ ] D3D9 + DXSO + DXVK core static library для arm64-v8a.
-- [ ] SPIR-V shader generation и validation.
-- [ ] CI NDK build и manifest.
-- [ ] Smoke test: load library, create Vulkan device, present frame.
+- [x] Зафиксировать полный upstream commit SHA и submodule revisions.
+- [x] Android WSI backend на новом WsiDriver interface.
+- [x] Vulkan loader injection через launcher-provided vkGetInstanceProcAddr.
+- [x] ARM64 portability patches, отделённые от игровых изменений.
+- [x] D3D9 + DXSO + DXVK core static library для arm64-v8a.
+- [x] SPIR-V shader generation и validation.
+- [x] CI NDK build и manifest.
+- [x] CMake consumer link smoke test с --no-undefined.\n- [ ] Device smoke test: load library, create Vulkan device, present frame.
 
 ## Phase 2 — Shared package and game adapters
 
-- [ ] Стабильный package layout для native Android target.
-- [ ] Общий integration contract для FC2/FC3/AC.
+- [x] Package layout revision 3: relocatable CMake/pkg-config, RU/EN guides, licenses, manifest.
+- [x] Общий integration contract для FC2/FC3/AC.
 - [ ] Тонкие game-specific adapters без копирования DXVK source.
 - [ ] Per-game config/log/cache separation.
 - [ ] Versioned package selection and rollback.
@@ -56,7 +56,7 @@
 
 ## Current truth
 
-CI run #9 proves Windows PE x86/x64 cross-compilation and package validation only. It does not prove Android native compatibility. The primary milestone remains a successful NDK build and runtime smoke test for native Android ARM64.
+Windows CI run #19 proves PE x86/x64 cross-compilation. Native Android CI run #30 proves the ARM64 build, archive hashes, CMake consumer link and package metadata. Neither proves Android device/game runtime compatibility.
 
 
 ## Native Android ARM64 progress
@@ -65,6 +65,6 @@ CI run #9 proves Windows PE x86/x64 cross-compilation and package validation onl
 - [x] Build D3D9, DXSO, DXVK core, Vulkan common, SPIR-V, utility and Android WSI static archives for AArch64.
 - [x] Validate all seven archive architectures and SHA-256; upload CI artifact.
 - [x] Export the Android ANativeWindow and selected Vulkan loader bridge symbols in `libwsi.a`.
-- [ ] Verify relocatable CMake/pkg-config consumer link in CI.
+- [x] Verify relocatable CMake consumer link in CI; validate pkg-config metadata and archive hashes.
 - [ ] Test Android surface, swapchain, present, resize/rotation and lifecycle on device.
 - [ ] Integrate the shared package into FC2, FC3 and Assassin's Creed and run game-specific regression tests.
