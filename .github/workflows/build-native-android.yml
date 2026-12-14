@@ -11,6 +11,7 @@ on:
       - "scripts/validate_native_package.py"
       - "scripts/package_native_android.py"
       - "tests/native-link-smoke/**"
+      - "tests/test_validate_native_package.py"
       - "manifests/**"
   pull_request:
     paths:
@@ -51,6 +52,9 @@ jobs:
         run: |
           sdkmanager "ndk;27.3.13750724"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.3.13750724" >> "$GITHUB_ENV"
+
+      - name: Test native SDK package validator
+        run: python3 -m unittest discover -s tests -p 'test_validate_native_package.py' -v
 
       - name: Create Android ARM64 Meson cross file
         run: |
