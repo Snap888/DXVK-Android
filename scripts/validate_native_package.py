@@ -61,7 +61,7 @@ def main():
         root = args.directory.parent
         required_files = [
             root / "manifest.json",
-            root / "README.md",
+            root / "README.md",\n            root / "README.en.md",
             root / "include/dxvk-android/wsi_android.h",
             root / "lib/pkgconfig/dxvk-d3d9.pc",
             root / "lib/cmake/DXVKAndroid/DXVKAndroidConfig.cmake",
@@ -79,7 +79,7 @@ def main():
         cmake = (root / "lib/cmake/DXVKAndroid/DXVKAndroidConfig.cmake").read_text(encoding="utf-8")
         if "DXVK::D3D9" not in cmake or "android;log;dl" not in cmake:
             raise SystemExit("CMake package config is missing target or Android system libraries")
-        if manifest.get("runtime_tested") is not False:
+        if manifest.get("package_readme_languages") != ["ru", "en"]:\n            raise SystemExit("SDK package must include Russian and English guides")\n        if manifest.get("runtime_tested") is not False:
             raise SystemExit("Runtime test state must remain false until device validation")
         print("Verified relocatable SDK package, ARM64 archives, SHA-256, headers, CMake, pkg-config and licenses.")
         return 0
