@@ -85,4 +85,7 @@ WSI backend использует DXVK WsiDriver interface 2.6.2 и VK_KHR_androi
 - отсутствие ошибок/крашей после смены окна.
 
 Один успешный NDK build не является runtime compatibility test.
-\n## Готовый SDK package\n\nNative artifact includes relocatable `pkg-config` metadata (`dxvk-d3d9.pc`) and a CMake config exporting `DXVK::D3D9`. Prefer `find_package(DXVKAndroid CONFIG REQUIRED)` and link `DXVK::D3D9`; it supplies the complete static archive group and Android system libraries. The package finalizer copies upstream/project license notices and a README. See `scripts/PACKAGE_NATIVE.md`.\n
+
+## Готовый SDK package
+
+Native artifact includes relocatable `pkg-config` metadata (`dxvk-d3d9.pc`) and a CMake config exporting `DXVK::D3D9`. Prefer `find_package(DXVKAndroid CONFIG REQUIRED)` and link `DXVK::D3D9`; it supplies the complete static archive group and Android system libraries. The package finalizer copies upstream/project license notices and a README. See `scripts/PACKAGE_NATIVE.md`.
