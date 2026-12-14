@@ -1,6 +1,6 @@
 # Native Android integration contract
 
-**Status: draft for DXVK 2.6.2.** This contract defines the boundary between the shared native DXVK library and an Android recompiler port. The game-specific D3D9 bridge remains in the game repository.
+**Status: draft for DXVK 2.6.2; native archives build and package hash validation passed in CI. Consumer link and Android runtime acceptance remain pending.** This contract defines the boundary between the shared native DXVK library and an Android recompiler port. The game-specific D3D9 bridge remains in the game repository.
 
 ## Native package contents
 
@@ -85,3 +85,4 @@ For each game, test:
 - no errors/crashes after window replacement.
 
 A successful NDK build alone is not a runtime compatibility test.
+\n## SDK package\n\nThe native artifact includes relocatable `pkg-config` metadata (`dxvk-d3d9.pc`) and a CMake config exporting `DXVK::D3D9`. Prefer `find_package(DXVKAndroid CONFIG REQUIRED)` and link `DXVK::D3D9`; it supplies the complete static archive group and Android system libraries. The package finalizer copies upstream/project license notices and a README. See `scripts/PACKAGE_NATIVE.md`.\n
