@@ -11,24 +11,26 @@ on:
 
 permissions:
   actions: read
-  contents: write
+  contents: read
 
 jobs:
   publish:
     name: Publish Android ARM64 preview
     runs-on: ubuntu-24.04
+    env:
+      RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
     steps:
       - name: Checkout source at validated build revision
         uses: actions/checkout@v4
         with:
-          ref: d186bc7e931459d987099fdcc0eea134c0c9513e
+          ref: 4892034b1dd878dfa752ddef53970f81f7f47e11
 
       - name: Download validated CI artifact
         uses: actions/download-artifact@v4
         with:
           name: dxvk-native-2.6.2-android-arm64-r3
           repository: Snap888/DXVK-Android
-          run-id: 49340929293
+          run-id: 49342251297
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: dist/package
 
@@ -42,6 +44,7 @@ jobs:
           assert manifest["target"] == "android-arm64-v8a"
           assert manifest["runtime_tested"] is False
           assert manifest["upstream_commit"] == "9d6f54a1ade20d1d27dd421024717a636f3d8c68"
+          assert manifest["project_commit"] == "4892034b1dd878dfa752ddef53970f81f7f47e11"
           for entry in manifest["libraries"]:
               path = Path("dist/package/lib") / entry["file"]
               assert path.is_file() and path.stat().st_size == entry["size"]
@@ -53,11 +56,23 @@ jobs:
           test -s dxvk-native-2.6.2-android-arm64-r3.zip
           test -s dxvk-native-2.6.2-android-arm64-r3.zip.sha256
 
-      - name: Publish prerelease
+      - name: Preserve versioned preview bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: dxvk-native-2.6.2-android-arm64-preview-bundle
+          path: |
+            dist/dxvk-native-2.6.2-android-arm64-r3.zip
+            dist/dxvk-native-2.6.2-android-arm64-r3.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish prerelease (requires RELEASE_TOKEN secret)
+        if: env.RELEASE_TOKEN != ''
         uses: softprops/action-gh-release@v2
         with:
+          token: ${{ env.RELEASE_TOKEN }}
           tag_name: v2.6.2-android-preview.3
-          target_commitish: d186bc7e931459d987099fdcc0eea134c0c9513e
+          target_commitish: 4892034b1dd878dfa752ddef53970f81f7f47e11
           name: DXVK 2.6.2 Android ARM64 Preview 3
           prerelease: true
           draft: false
@@ -70,6 +85,7 @@ jobs:
             - NDK 27.3.13750724 build for arm64-v8a (Android API 26)
             - Seven AArch64 static archives and SHA-256 manifest
             - CMake consumer link with --no-undefined
+- pkg-config --validate and relocatable prefix smoke test
             - Relocatable CMake and pkg-config package metadata
             - RU/EN package guides and upstream/project license notices
 
