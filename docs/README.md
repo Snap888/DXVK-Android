@@ -24,3 +24,5 @@
 - [Android runtime model](ANDROID_RUNTIME.en.md)
 
 Основной язык документации — русский. Английские документы дополняются параллельно.
+
+- [Руководство по миграции на native SDK](MIGRATION_NATIVE.md)
