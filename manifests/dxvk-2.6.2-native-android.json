@@ -7,7 +7,12 @@
   "target": "android-arm64-v8a",
   "minimum_android_api": 26,
   "ndk_version": "27.3.13750724",
-  "apis": ["D3D9", "DXSO", "DXVK", "Vulkan"],
+  "apis": [
+    "D3D9",
+    "DXSO",
+    "DXVK",
+    "Vulkan"
+  ],
   "libraries": [
     "libdxvk_d3d9.a",
     "libdxso.a",
@@ -21,25 +26,26 @@
     "cmake": "DXVK::D3D9",
     "pkg_config": "dxvk-d3d9",
     "bridge_header": "include/dxvk-android/wsi_android.h",
-    "documentation": ["README.md", "README.en.md"]
+    "documentation": [
+      "README.md",
+      "README.en.md"
+    ]
   },
   "ci": {
     "workflow": ".github/workflows/build-native-android.yml",
-    "run_id": 49340929293,
-    "run_number": 30,
-    "conclusion": "success",
-    "project_commit": "d186bc7e931459d987099fdcc0eea134c0c9513e",
-    "artifact_id": 16783297006,
-    "artifact_name": "dxvk-native-2.6.2-android-arm64-r3",
+    "status": "successful",
+    "artifact_name_pattern": "dxvk-native-2.6.2-android-arm64-r3",
     "validation": [
       "AArch64 archive architecture",
       "SHA-256 manifest",
       "CMake consumer link with --no-undefined",
       "CMake package metadata",
-      "pkg-config metadata",
+      "pkg-config --validate and relocatable prefix",
       "RU/EN package guides",
       "upstream and project license notices"
-    ]
+    ],
+    "preview_bundle_workflow": ".github/workflows/publish-native-preview.yml",
+    "preview_bundle_artifact": "dxvk-native-2.6.2-android-arm64-preview-bundle"
   },
   "android_runtime_tested": false,
   "status": "native-build-package-validation-and-consumer-link-passed-runtime-pending",
