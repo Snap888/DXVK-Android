@@ -19,6 +19,8 @@ namespace {
 std::mutex g_windowMutex;
 ANativeWindow* g_window = nullptr;
 HWND g_windowHandle = nullptr;
+uint32_t g_screenWidth = 0;
+uint32_t g_screenHeight = 0;
 std::atomic<uintptr_t> g_nextWindowHandle{0x1000};
 std::atomic<PFN_vkGetInstanceProcAddr> g_loaderProc{nullptr};
 
@@ -59,15 +61,14 @@ public:
   bool getDesktopCoordinates(HMONITOR monitor, RECT* rect) override {
     if (monitor != monitorHandle() || !rect)
       return false;
-    ANativeWindow* window = acquireWindow();
-    if (!window)
+    std::lock_guard<std::mutex> lock(g_windowMutex);
+    if (!g_window || !g_screenWidth || !g_screenHeight)
       return false;
     rect->left = 0;
     rect->top = 0;
-    rect->right = ANativeWindow_getWidth(window);
-    rect->bottom = ANativeWindow_getHeight(window);
-    ANativeWindow_release(window);
-    return rect->right > 0 && rect->bottom > 0;
+    rect->right = LONG(g_screenWidth);
+    rect->bottom = LONG(g_screenHeight);
+    return true;
   }
 
   bool getDisplayMode(HMONITOR monitor, uint32_t index, WsiMode* mode) override {
@@ -232,10 +233,17 @@ extern "C" void* dxvkAndroidGetWindowHandle() {
 }
 
 extern "C" void dxvkAndroidSetRenderSize(uint32_t width, uint32_t height) {
+  uint32_t screenWidth = 0;
+  uint32_t screenHeight = 0;
+  {
+    std::lock_guard<std::mutex> lock(dxvk::wsi::g_windowMutex);
+    screenWidth = dxvk::wsi::g_screenWidth;
+    screenHeight = dxvk::wsi::g_screenHeight;
+  }
   ANativeWindow* window = dxvk::wsi::acquireWindow();
   if (!window)
     return;
-  if (width && height)
+  if (width && height && width <= screenWidth && height <= screenHeight)
     ANativeWindow_setBuffersGeometry(window, int32_t(width), int32_t(height), 0);
   else
     ANativeWindow_setBuffersGeometry(window, 0, 0, 0);
