@@ -1,6 +1,6 @@
 # Native Android integration contract
 
-**Статус: draft для DXVK 2.6.2; native archives build and package hash validation passed in CI. Consumer link and Android runtime acceptance remain pending.** Это контракт между общей native DXVK библиотекой и Android recompiler-портом. Конкретный D3D9 bridge остаётся в игровом репозитории.
+**Статус: draft для DXVK 2.6.2; native archives, package SHA-256 validation and CMake consumer link passed in CI run #30. Android runtime acceptance remains pending.** Это контракт между общей native DXVK библиотекой и Android recompiler-портом. Конкретный D3D9 bridge остаётся в игровом репозитории.
 
 ## Состав native пакета
 
@@ -45,7 +45,7 @@ target_link_libraries(game_native PRIVATE
 ## ANativeWindow lifecycle
 
 - При создании/получении нового окна вызывайте dxvkAndroidSetWindow(window).
-- dxvkAndroidGetWindowHandle() возвращает текущий HWND-compatible handle для существующего D3D9 bridge.
+- dxvkAndroidGetWindowHandle() возвращает непрозрачный HWND-compatible handle с отдельным generation ID при каждой смене окна; не интерпретируйте его как указатель ANativeWindow.
 - dxvkAndroidSetRenderSize(width, height) задаёт размер буфера; нулевые размеры возвращают native geometry.
 - При смене окна передайте новый ANativeWindow; bridge удерживает собственную ссылку на активное окно.
 - При уничтожении окна вызовите dxvkAndroidSetWindow(nullptr).
