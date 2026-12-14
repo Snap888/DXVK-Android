@@ -27,7 +27,7 @@
 | Target | Статус |
 |---|---|
 | Upstream DXVK 2.6.2 | Закреплён tag v2.6.2, commit prefix 9d6f54a |
-| Native Android ARM64 static D3D9 library | CI build and ARM64 archive validation passed; package consumer link test is being added |
+| Native Android ARM64 static D3D9 library | CI run #30 passed: ARM64 archives, CMake consumer link and final package validation; Android runtime tests pending |
 | Windows PE DLL x86/x64 | Дополнительная сборка; CI run #9 успешно собрал и провалидировал оба варианта |
 
 **Важно:** Windows PE DLL для Wine и native Android static library — разные артефакты. Windows DLL нельзя использовать как замену libdxvk в текущем recompiler D3D9 bridge.
@@ -50,7 +50,7 @@
 
 ## CI artifacts
 
-- [Native Android ARM64 build run #6](https://github.com/Snap888/DXVK-Android/actions/runs/49333441190) — native static archives and ARM64/SHA validation passed.
+- [Native Android ARM64 build run #30](https://github.com/Snap888/DXVK-Android/actions/runs/49340929293) — package revision 3, ARM64/SHA validation, CMake consumer link and final package verification passed. Artifact: `dxvk-native-2.6.2-android-arm64-r3`.
 - [Windows x86/x64 build run #19](https://github.com/Snap888/DXVK-Android/actions/runs/49332873731) — both PE DLL architectures passed.
 
 Native package has not yet been tested in a game on Android; the manifest correctly records `runtime_tested: false`.
