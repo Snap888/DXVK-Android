@@ -39,3 +39,10 @@ A future adapter should expose equivalent operations:
 ## Versioning
 
 The adapter contract will use semantic versioning once the first implementation is tested against at least one real Android runtime. Until then this document is a draft and consumers must not assume a stable ABI.
+
+
+## Native Android contract
+
+The primary Android recompiler integration does not load Windows PE DLLs. It links the native ARM64 static archives built from DXVK 2.6.2. The launcher passes the selected Vulkan driver's PFN_vkGetInstanceProcAddr and current ANativeWindow through the bridge declared in android/native/wsi_android.h. See [Native Android integration contract](INTEGRATION_NATIVE.md) for linker order, lifecycle and acceptance criteria.
+
+The Windows x86/x64 DLL contract remains a separate optional target for Wine-compatible runtimes.
