@@ -13,3 +13,5 @@
 - [Troubleshooting](TROUBLESHOOTING.md)
 - [Releases](RELEASES.md)
 - [Security](SECURITY.md)
+
+- [Native SDK migration guide](MIGRATION_NATIVE.en.md)
