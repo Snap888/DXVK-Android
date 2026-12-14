@@ -1,0 +1,7 @@
+# DXVK-Android baseline configuration
+# Conservative template. Tune per game/device only after measurements.
+# DXVK_HUD is usually controlled through the runtime environment, for example:
+# DXVK_HUD=fps,devinfo,api
+#
+# This is intentionally not a universal performance profile. Consult the
+# upstream v2.6.2 dxvk.conf for supported options before enabling any setting.
