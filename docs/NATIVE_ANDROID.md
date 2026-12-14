@@ -2,7 +2,7 @@
 
 **Основная цель DXVK-Android** — отдельная переносимая сборка upstream DXVK 2.6.2 как native D3D9/Vulkan static library для ARM64 Android recompiler-портов. Это отличается от обычной Windows DLL-сборки DXVK.
 
-**Статус:** native NDK build run #6 прошёл; семь статических архивов прошли AArch64 и SHA-256 validation, artifact uploaded. Проверка потребительской CMake-линковки и relocatable package metadata добавлена в следующий CI run. Android runtime/game tests ещё не выполнялись.
+**Статус:** native NDK build run #30 прошёл. Семь статических архивов прошли AArch64 и SHA-256 validation; CMake consumer успешно слинковался с `--no-undefined`; package revision 3 включает relocatable CMake/pkg-config, RU/EN guides и лицензии. Android runtime/game tests ещё не выполнялись.
 
 ## Существующая интеграция в игровые порты
 
@@ -19,7 +19,7 @@
 
 | Вариант | Назначение | Статус |
 |---|---|---|
-| Native Android ARM64 static library | Интеграция в recompiler-порты без Wine DLL ABI | Основная цель; порт 2.6.2 в работе |
+| Native Android ARM64 static library | Интеграция в recompiler-порты без Wine DLL ABI | Основная цель; CI build, package validation и CMake consumer link прошли; runtime tests pending |
 | Windows PE DLL x86/x64 | Использование в Wine/совместимых Windows runtime | Дополнительная сборка; CI 2.6.2 уже проходит |
 
 Windows DLL не заменяют native Android library. Их нельзя просто скопировать в каталог gfx/dxvk9 и ожидать работу с текущим D3D9 bridge.
@@ -50,4 +50,4 @@ Windows DLL не заменяют native Android library. Их нельзя пр
 
 ## Приёмка
 
-Первый milestone — сборка static ARM64 target из upstream 2.6.2 и проверка загрузки в одном игровом порту. Затем проверить FC2, FC3 и Assassin's Creed отдельно. Не заявлять общую совместимость на основании одной сборки.
+Первый milestone — сборка static ARM64 target и CMake consumer link завершены. Следующий milestone — проверка загрузки и present в одном игровом порту. Затем проверить FC2, FC3 и Assassin's Creed отдельно. Не заявлять общую совместимость на основании одной сборки.
