@@ -5,6 +5,7 @@
 - [Android runtime model](ANDROID_RUNTIME.en.md)
 - [Game integration](INTEGRATION.md)
 - [Configuration](CONFIGURATION.md)
+- [Android runtime adapter design](ADAPTER_DESIGN.en.md)
 - [Compatibility matrix](COMPATIBILITY.md)
 - [Testing](TESTING.md)
 - [Troubleshooting](TROUBLESHOOTING.md)
