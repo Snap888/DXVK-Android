@@ -3,7 +3,9 @@
 #include "wsi_window.h"
 
 #include <android/native_window.h>
+#include <android/log.h>
 #include <vulkan/vulkan_android.h>
+#include <cstdlib>
 
 #include <algorithm>
 #include <atomic>
@@ -15,6 +17,11 @@
 
 namespace dxvk::wsi {
 namespace {
+
+constexpr const char* kLogTag = "DXVK-Android-WSI";
+#define WSI_LOGI(...) __android_log_print(ANDROID_LOG_INFO, kLogTag, __VA_ARGS__)
+#define WSI_LOGW(...) __android_log_print(ANDROID_LOG_WARN, kLogTag, __VA_ARGS__)
+#define WSI_LOGE(...) __android_log_print(ANDROID_LOG_ERROR, kLogTag, __VA_ARGS__)
 
 std::mutex g_windowMutex;
 ANativeWindow* g_window = nullptr;
@@ -204,7 +211,13 @@ public:
     }
     VkAndroidSurfaceCreateInfoKHR info{ VK_STRUCTURE_TYPE_ANDROID_SURFACE_CREATE_INFO_KHR };
     info.window = window;
+    WSI_LOGI("createSurface begin hwnd=%p window=%p size=%dx%d gipa=%p instance=%p",
+             reinterpret_cast<void*>(handle), reinterpret_cast<void*>(window),
+             ANativeWindow_getWidth(window), ANativeWindow_getHeight(window),
+             reinterpret_cast<void*>(gipa), reinterpret_cast<void*>(instance));
     VkResult result = createSurface(instance, &info, nullptr, surface);
+    WSI_LOGI("createSurface end result=%d surface=%p", int(result),
+             surface ? reinterpret_cast<void*>(*surface) : nullptr);
     ANativeWindow_release(window);
     return result;
   }
@@ -224,6 +237,7 @@ WsiBootstrap AndroidWSI = { "Android", createAndroidDriver };
 } // namespace dxvk::wsi
 
 extern "C" void dxvkAndroidSetWindow(ANativeWindow* window) {
+  WSI_LOGI("setWindow requested=%p", reinterpret_cast<void*>(window));
   if (window)
     ANativeWindow_acquire(window);
   ANativeWindow* previous = nullptr;
@@ -246,17 +260,23 @@ extern "C" void dxvkAndroidSetWindow(ANativeWindow* window) {
     dxvk::wsi::g_windowHandle = window
       ? reinterpret_cast<HWND>(dxvk::wsi::g_nextWindowHandle.fetch_add(1, std::memory_order_relaxed))
       : nullptr;
+    WSI_LOGI("setWindow active=%p hwnd=%p size=%ux%u render=%ux%u",
+             reinterpret_cast<void*>(window), reinterpret_cast<void*>(dxvk::wsi::g_windowHandle),
+             dxvk::wsi::g_screenWidth, dxvk::wsi::g_screenHeight,
+             dxvk::wsi::g_renderWidth, dxvk::wsi::g_renderHeight);
   }
   if (previous)
     ANativeWindow_release(previous);
 }
 
 extern "C" void dxvkAndroidSetInstanceProcAddr(PFN_vkGetInstanceProcAddr entry) {
-  dxvk::wsi::g_loaderProc.store(entry);
+  setenv("DXVK_WSI_DRIVER", "Android", 1);
+  dxvk::wsi::g_loaderProc.store(entry, std::memory_order_release);
+  WSI_LOGI("Vulkan loader handoff gipa=%p", reinterpret_cast<void*>(entry));
 }
 
 extern "C" PFN_vkGetInstanceProcAddr dxvkAndroidGetInstanceProcAddr() {
-  return dxvk::wsi::g_loaderProc.load();
+  return dxvk::wsi::g_loaderProc.load(std::memory_order_acquire);
 }
 
 
@@ -266,6 +286,7 @@ extern "C" void* dxvkAndroidGetWindowHandle() {
 }
 
 extern "C" void dxvkAndroidSetRenderSize(uint32_t width, uint32_t height) {
+  WSI_LOGI("setRenderSize requested=%ux%u", width, height);
   std::lock_guard<std::mutex> lock(dxvk::wsi::g_windowMutex);
   dxvk::wsi::g_renderWidth = width;
   dxvk::wsi::g_renderHeight = height;
