@@ -1,3 +1,5 @@
+> **Основной target проекта — native Android ARM64 static library.** Таблица ниже описывает дополнительный сценарий Windows PE DLL через Wine. Native DXVK 2.6.2 ещё требует отдельной NDK сборки и device tests; см. [NATIVE_ANDROID.md](NATIVE_ANDROID.md).
+
 # Матрица совместимости
 
 ## Статус
