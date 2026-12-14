@@ -192,3 +192,20 @@ extern "C" void dxvkAndroidSetInstanceProcAddr(PFN_vkGetInstanceProcAddr entry) 
 extern "C" PFN_vkGetInstanceProcAddr dxvkAndroidGetInstanceProcAddr() {
   return dxvk::wsi::g_loaderProc.load();
 }
+
+
+extern "C" void* dxvkAndroidGetWindowHandle() {
+  std::lock_guard<std::mutex> lock(dxvk::wsi::g_windowMutex);
+  return reinterpret_cast<void*>(dxvk::wsi::g_window);
+}
+
+extern "C" void dxvkAndroidSetRenderSize(uint32_t width, uint32_t height) {
+  ANativeWindow* window = dxvk::wsi::acquireWindow();
+  if (!window)
+    return;
+  if (width && height)
+    ANativeWindow_setBuffersGeometry(window, int32_t(width), int32_t(height), 0);
+  else
+    ANativeWindow_setBuffersGeometry(window, 0, 0, 0);
+  ANativeWindow_release(window);
+}
