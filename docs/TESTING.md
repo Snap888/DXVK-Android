@@ -67,3 +67,20 @@
 ## Критерии приёмки
 
 Релиз нельзя маркировать Android-compatible, если есть только успешная cross-compilation. Необходимы runtime loading и хотя бы одна опубликованная запись теста на реальном устройстве. Игровая совместимость заявляется отдельно для каждой протестированной игры.
+
+## Runtime smoke APK — готов к проверке на устройстве
+
+CI run #3 собрал и подписал NativeActivity APK для arm64-v8a / Android API 26+. Он загружает системный libvulkan.so, передаёт GIPA в DXVK, устанавливает ANativeWindow, создаёт D3D9 device и выполняет повторный Clear/Present.
+
+[Скачать APK из Actions artifact](https://github.com/Snap888/DXVK-Android/actions/runs/49345127264/artifacts/16786411912).
+
+Проверка на устройстве:
+
+~~~sh
+adb logcat -c
+adb install -r dxvk-android-runtime-smoke.apk
+adb shell am start -n org.snap888.dxvkandroidsmoke/android.app.NativeActivity
+adb logcat -s DXVK-Android-Smoke
+~~~
+
+Успех: лог содержит "D3D9 device created successfully" и повторяющиеся "present OK". При ошибке пришли весь вывод DXVK-Android-Smoke с момента запуска. APK использует системный Vulkan loader; custom Turnip injection и игровые порты этим тестом ещё не проверяются. Для обновления APK с другим CI signing key сначала удали старую версию: adb uninstall org.snap888.dxvkandroidsmoke.
