@@ -163,7 +163,7 @@ set(DXVKAndroid_FOUND TRUE)
     manifest_path = root / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest.update({
-        "package_revision": 1,
+        "package_revision": 2,\n        "project_commit": os.environ.get("GITHUB_SHA", "local-build"),
         "minimum_android_api": 26,
         "ndk_version": "27.3.13750724",
         "cmake_package": "DXVKAndroid",
