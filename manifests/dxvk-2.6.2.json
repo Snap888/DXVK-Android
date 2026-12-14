@@ -1,0 +1,11 @@
+{
+  "package": "DXVK-Android",
+  "upstream_repository": "https://github.com/doitsujin/dxvk",
+  "upstream_tag": "v2.6.2",
+  "upstream_commit_prefix": "9d6f54a",
+  "package_revision": 1,
+  "guest_architectures": ["x86", "x64"],
+  "apis": ["D3D8", "D3D9", "D3D10", "D3D11", "DXGI"],
+  "android_runtime_tested": false,
+  "status": "source-pinned; CI build pending"
+}
