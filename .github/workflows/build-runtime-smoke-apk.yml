@@ -46,7 +46,7 @@ jobs:
         with:
           name: dxvk-native-2.6.2-android-arm64-r4
           repository: Snap888/DXVK-Android
-          run-id: ${{ github.event.workflow_run.id || '49633920456' }}
+          run-id: ${{ github.event.workflow_run.id || '49634773943' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: third_party/dxvk-native
 
