@@ -4,7 +4,7 @@
 
 [English](README.en.md) · [Документация](docs/README.md) · [Roadmap](ROADMAP.md)
 
-> **Текущий этап:** native Android ARM64 SDK revision 3 прошёл сборку, четыре unit tests валидатора, CMake consumer link и package validation в [CI run #46](https://github.com/Snap888/DXVK-Android/actions/runs/49488599150). Windows PE DLL x86/x64 успешно собраны в [CI run #53](https://github.com/Snap888/DXVK-Android/actions/runs/49350535497). Smoke APK собран в [run #5](https://github.com/Snap888/DXVK-Android/actions/runs/49352266198), но физический Android runtime/game test ещё не выполнялся.
+> **Текущий этап:** native Android ARM64 SDK revision 3 прошёл сборку, четыре unit tests валидатора, CMake consumer link и package validation в [CI run #46](https://github.com/Snap888/DXVK-Android/actions/runs/49488599150). Windows PE DLL x86/x64 успешно собраны в [CI run #53](https://github.com/Snap888/DXVK-Android/actions/runs/49350535497). Smoke APK собран в [run #8](https://github.com/Snap888/DXVK-Android/actions/runs/49488876326), но физический Android runtime/game test ещё не выполнялся.
 
 ## Цель
 
@@ -51,7 +51,7 @@
 ## CI artifacts
 - [Android runtime smoke APK](https://github.com/Snap888/DXVK-Android/actions/runs/49488876326/artifacts/16855210791) — подписанный APK для проверки system Vulkan loader, D3D9 device и present на ARM64 устройстве.
 
-- [Native Android ARM64 build run #43](https://github.com/Snap888/DXVK-Android/actions/runs/49350535573) — package revision 3, seven ARM64 archives, four validator tests, CMake consumer link and final package validation passed. Artifact: [dxvk-native-2.6.2-android-arm64-r3](https://github.com/Snap888/DXVK-Android/actions/runs/49488599150/artifacts/16853908911). [Versioned preview bundle](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30-day CI artifact).
+- [Native Android ARM64 build run #46](https://github.com/Snap888/DXVK-Android/actions/runs/49488599150) — package revision 3, seven ARM64 archives, four validator tests, CMake consumer link and final package validation passed. Artifact: [dxvk-native-2.6.2-android-arm64-r3](https://github.com/Snap888/DXVK-Android/actions/runs/49488599150/artifacts/16853908911). [Versioned preview bundle](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30-day CI artifact).
 - [Windows x86/x64 build run #53](https://github.com/Snap888/DXVK-Android/actions/runs/49350535497) — both PE DLL architectures passed.
 
 Native package has not yet been tested in a game on Android; the manifest correctly records `runtime_tested: false`.
