@@ -259,6 +259,8 @@ extern "C" void dxvkAndroidSetWindow(ANativeWindow* window) {
   if (window)
     ANativeWindow_acquire(window);
   ANativeWindow* previous = nullptr;
+  uint32_t screenWidth = 0, screenHeight = 0;
+  uint32_t renderWidth = 0, renderHeight = 0;
   {
     std::lock_guard<std::mutex> lock(dxvk::wsi::g_windowMutex);
     if (window == dxvk::wsi::g_window) {
@@ -270,19 +272,23 @@ extern "C" void dxvkAndroidSetWindow(ANativeWindow* window) {
     dxvk::wsi::g_window = window;
     dxvk::wsi::g_screenWidth = window ? uint32_t(ANativeWindow_getWidth(window)) : 0;
     dxvk::wsi::g_screenHeight = window ? uint32_t(ANativeWindow_getHeight(window)) : 0;
-    if (window && dxvk::wsi::g_renderWidth && dxvk::wsi::g_renderHeight
-        && dxvk::wsi::g_renderWidth < dxvk::wsi::g_screenWidth
-        && dxvk::wsi::g_renderHeight < dxvk::wsi::g_screenHeight)
-      ANativeWindow_setBuffersGeometry(window, int32_t(dxvk::wsi::g_renderWidth),
-                                       int32_t(dxvk::wsi::g_renderHeight), 0);
+    screenWidth = dxvk::wsi::g_screenWidth;
+    screenHeight = dxvk::wsi::g_screenHeight;
+    renderWidth = dxvk::wsi::g_renderWidth;
+    renderHeight = dxvk::wsi::g_renderHeight;
     dxvk::wsi::g_windowHandle = window
       ? reinterpret_cast<HWND>(dxvk::wsi::g_nextWindowHandle.fetch_add(1, std::memory_order_relaxed))
       : nullptr;
     WSI_LOGI("setWindow active=%p hwnd=%p size=%ux%u render=%ux%u",
              reinterpret_cast<void*>(window), reinterpret_cast<void*>(dxvk::wsi::g_windowHandle),
-             dxvk::wsi::g_screenWidth, dxvk::wsi::g_screenHeight,
-             dxvk::wsi::g_renderWidth, dxvk::wsi::g_renderHeight);
+             screenWidth, screenHeight, renderWidth, renderHeight);
   }
+  // Android's BufferQueue may wait for a dequeued buffer here. Never hold the
+  // WSI state mutex across this framework call: Surface callbacks also enter
+  // this bridge and must remain able to publish the next window.
+  if (window && renderWidth && renderHeight
+      && renderWidth < screenWidth && renderHeight < screenHeight)
+    ANativeWindow_setBuffersGeometry(window, int32_t(renderWidth), int32_t(renderHeight), 0);
   if (previous)
     ANativeWindow_release(previous);
 }
@@ -306,15 +312,25 @@ extern "C" void* dxvkAndroidGetWindowHandle() {
 extern "C" void dxvkAndroidSetRenderSize(uint32_t width, uint32_t height) {
   WSI_LOGI("setRenderSize requested=%ux%u", width, height);
   dxvk::wsi::refreshScreenMetrics();
-  std::lock_guard<std::mutex> lock(dxvk::wsi::g_windowMutex);
-  dxvk::wsi::g_renderWidth = width;
-  dxvk::wsi::g_renderHeight = height;
-  ANativeWindow* window = dxvk::wsi::g_window;
+  ANativeWindow* window = nullptr;
+  uint32_t screenWidth = 0, screenHeight = 0;
+  {
+    std::lock_guard<std::mutex> lock(dxvk::wsi::g_windowMutex);
+    dxvk::wsi::g_renderWidth = width;
+    dxvk::wsi::g_renderHeight = height;
+    window = dxvk::wsi::g_window;
+    screenWidth = dxvk::wsi::g_screenWidth;
+    screenHeight = dxvk::wsi::g_screenHeight;
+    if (window)
+      ANativeWindow_acquire(window);
+  }
   if (!window)
     return;
-  if (width && height && width < dxvk::wsi::g_screenWidth
-      && height < dxvk::wsi::g_screenHeight)
+  // Keep BufferQueue/framework work outside g_windowMutex; the retained
+  // reference makes this safe even if Surface is replaced concurrently.
+  if (width && height && width < screenWidth && height < screenHeight)
     ANativeWindow_setBuffersGeometry(window, int32_t(width), int32_t(height), 0);
   else
     ANativeWindow_setBuffersGeometry(window, 0, 0, 0);
+  ANativeWindow_release(window);
 }
