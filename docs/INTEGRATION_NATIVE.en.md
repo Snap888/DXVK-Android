@@ -51,6 +51,7 @@ Do not pass vkGetInstanceProcAddr from a different Vulkan loader or mix function
 - Call dxvkAndroidSetWindow(nullptr) when the window is destroyed.
 - Do not destroy the Surface/ANativeWindow while DXVK is still presenting.
 - Route resize events through the game's D3D9 bridge; do not mutate the window from an arbitrary render thread without synchronization.
+- WSI refreshes the active window's display dimensions before enumerating display modes. `ANativeWindow_setBuffersGeometry` changes buffer dimensions, not the physical on-screen window size ([Android NDK reference](https://developer.android.com/ndk/reference/group/a-native-window)).
 
 The WSI backend uses the DXVK 2.6.2 WsiDriver interface and VK_KHR_android_surface. The WSI mode is Android.
 
