@@ -51,6 +51,7 @@ target_link_libraries(game_native PRIVATE
 - При уничтожении окна вызовите dxvkAndroidSetWindow(nullptr).
 - Не уничтожайте Surface/ANativeWindow, пока DXVK ещё выполняет present.
 - Передавайте размеры и события resize через game D3D9 bridge; не меняйте окно из произвольного render thread без синхронизации.
+- Перед перечислением display modes WSI обновляет размеры активного окна. `ANativeWindow_setBuffersGeometry` меняет размер буферов, а не физический размер окна на экране ([справочник Android NDK](https://developer.android.com/ndk/reference/group/a-native-window)).
 - При создании Vulkan surface WSI удерживает отдельную ссылку на `ANativeWindow`, но не держит mutex окна во время вызова `vkCreateAndroidSurfaceKHR`; это важно для драйверов, которые выполняют обратные вызовы во время создания surface.
 
 WSI backend использует DXVK WsiDriver interface 2.6.2 и VK_KHR_android_surface. Режим WSI — Android. Диагностические сообщения пишутся в Android logcat с тегом `DXVK-Android-WSI`: передача окна, loader GIPA, размеры буфера и результат `vkCreateAndroidSurfaceKHR`.
