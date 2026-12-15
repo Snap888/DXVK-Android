@@ -44,9 +44,9 @@ jobs:
       - name: Download validated native DXVK SDK
         uses: actions/download-artifact@v4
         with:
-          name: dxvk-native-2.6.2-android-arm64-r3
+          name: dxvk-native-2.6.2-android-arm64-r4
           repository: Snap888/DXVK-Android
-          run-id: ${{ github.event.workflow_run.id || '49349940390' }}
+          run-id: ${{ github.event.workflow_run.id || '49633920456' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: third_party/dxvk-native
 
