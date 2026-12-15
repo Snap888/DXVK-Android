@@ -1,6 +1,6 @@
 # Testing and acceptance criteria
 
-## Stage A — Native Android CI/package (run #43 passed)
+## Stage A — Native Android CI/package (run #46 passed)
 
 - Pin the full upstream commit and NDK toolchain.
 - Build D3D9, DXSO, DXVK core, Vulkan common, SPIR-V, util and Android WSI for AArch64.
@@ -45,9 +45,9 @@ Do not label the package Android-compatible based on cross-compilation alone. Ru
 
 ## Runtime smoke APK — ready for device testing
 
-CI run #5 built and signed a NativeActivity APK for arm64-v8a / Android API 26+. It loads the system libvulkan.so, passes GIPA to DXVK, sets ANativeWindow, creates a D3D9 device, and repeatedly clears/presents frames.
+CI run #8 built and signed a NativeActivity APK for arm64-v8a / Android API 26+. It loads the system libvulkan.so, passes GIPA to DXVK, sets ANativeWindow, creates a D3D9 device, and repeatedly clears/presents frames.
 
-[Download the APK from the Actions artifact](https://github.com/Snap888/DXVK-Android/actions/runs/49352266198/artifacts/16789492650).
+[Download the APK from the Actions artifact](https://github.com/Snap888/DXVK-Android/actions/runs/49488876326/artifacts/16855210791).
 
 On-device test:
 
