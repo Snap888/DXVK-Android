@@ -4,7 +4,7 @@
 
 [English](README.en.md) · [Документация](docs/README.md) · [Roadmap](ROADMAP.md)
 
-> **Текущий этап:** native Android ARM64 SDK revision 3 собран и прошёл четыре unit tests валидатора, CMake consumer link и финальную проверку пакета в [CI run #37](https://github.com/Snap888/DXVK-Android/actions/runs/49349940390). Android runtime/game tests ещё не выполнялись. Windows PE DLL x86/x64 собираются отдельно и не заменяют native Android library.
+> **Текущий этап:** native Android ARM64 SDK revision 3 прошёл сборку, четыре unit tests валидатора, CMake consumer link и package validation в [CI run #43](https://github.com/Snap888/DXVK-Android/actions/runs/49350535573). Windows PE DLL x86/x64 успешно собраны в [CI run #53](https://github.com/Snap888/DXVK-Android/actions/runs/49350535497). Smoke APK собран в [run #5](https://github.com/Snap888/DXVK-Android/actions/runs/49352266198), но физический Android runtime/game test ещё не выполнялся.
 
 ## Цель
 
@@ -27,8 +27,8 @@
 | Target | Статус |
 |---|---|
 | Upstream DXVK 2.6.2 | Закреплён tag v2.6.2, commit prefix 9d6f54a |
-| Native Android ARM64 static D3D9 library | CI run #30 passed: ARM64 archives, CMake consumer link and final package validation; Android runtime tests pending |
-| Windows PE DLL x86/x64 | CI run #48 успешно собрал и провалидировал обе PE-архитектуры |
+| Native Android ARM64 static D3D9 library | CI run #43 passed: seven ARM64 archives, 4 validator tests, CMake consumer link and package validation; device runtime pending |
+| Windows PE DLL x86/x64 | CI run #53 успешно собрал и провалидировал обе PE-архитектуры |
 
 **Важно:** Windows PE DLL для Wine и native Android static library — разные артефакты. Windows DLL нельзя использовать как замену libdxvk в текущем recompiler D3D9 bridge.
 
@@ -49,10 +49,10 @@
 Общий проект не включает игровой код, HUD, настройки управления, frame generation, сохранения или установку Turnip/Freedreno. Vulkan driver остаётся внешней зависимостью. Каждый игровой порт отвечает за ANativeWindow, lifecycle, Vulkan loader handoff и свой D3D9 bridge.
 
 ## CI artifacts
-- [Android runtime smoke APK](https://github.com/Snap888/DXVK-Android/actions/runs/49350702674/artifacts/16790266718) — подписанный APK для проверки system Vulkan loader, D3D9 device и present на ARM64 устройстве.
+- [Android runtime smoke APK](https://github.com/Snap888/DXVK-Android/actions/runs/49352266198/artifacts/16789492650) — подписанный APK для проверки system Vulkan loader, D3D9 device и present на ARM64 устройстве.
 
-- [Native Android ARM64 build run #37](https://github.com/Snap888/DXVK-Android/actions/runs/49349940390) — package revision 3, ARM64/SHA validation, CMake consumer link and final package verification passed. Artifact: [dxvk-native-2.6.2-android-arm64-r3](https://github.com/Snap888/DXVK-Android/actions/runs/49349940390/artifacts/16788934905). [Versioned preview bundle](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30-day CI artifact).
-- [Windows x86/x64 build run #48](https://github.com/Snap888/DXVK-Android/actions/runs/49345127419) — both PE DLL architectures passed.
+- [Native Android ARM64 build run #43](https://github.com/Snap888/DXVK-Android/actions/runs/49350535573) — package revision 3, seven ARM64 archives, four validator tests, CMake consumer link and final package validation passed. Artifact: [dxvk-native-2.6.2-android-arm64-r3](https://github.com/Snap888/DXVK-Android/actions/runs/49350535573/artifacts/16791816083). [Versioned preview bundle](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30-day CI artifact).
+- [Windows x86/x64 build run #53](https://github.com/Snap888/DXVK-Android/actions/runs/49350535497) — both PE DLL architectures passed.
 
 Native package has not yet been tested in a game on Android; the manifest correctly records `runtime_tested: false`.
 
