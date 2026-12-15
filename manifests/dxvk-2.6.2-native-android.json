@@ -49,9 +49,9 @@
     "latest_successful_run": 49634773943,
     "latest_artifact_id": 16925620102,
     "validator_unit_tests": "4 passed",
-    "runtime_smoke_apk_run": 49488876326,
+    "runtime_smoke_apk_run": 49635320906,
     "wsi_contract_tests": "5 passed",
-    "runtime_smoke_apk_artifact_id": 16855210791,
+    "runtime_smoke_apk_artifact_id": 16922819540,
     "windows_pe_latest_successful_run": 49350535497,
     "android_dxvk_patch_tests": "2 passed"
   },
