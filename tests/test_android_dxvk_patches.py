@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import pathlib
 import tempfile
 import unittest
@@ -10,8 +11,24 @@ SPEC = importlib.util.spec_from_file_location(
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
 
+PACKAGE_SPEC = importlib.util.spec_from_file_location(
+    "package_native_android", ROOT / "scripts" / "package_native_android.py"
+)
+PACKAGE = importlib.util.module_from_spec(PACKAGE_SPEC)
+PACKAGE_SPEC.loader.exec_module(PACKAGE)
+
 
 class AndroidDxvkPatchTests(unittest.TestCase):
+
+    def test_package_revision_is_read_from_project_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = pathlib.Path(tmp)
+            manifest_dir = project / "manifests"
+            manifest_dir.mkdir()
+            manifest = manifest_dir / "dxvk-2.6.2-native-android.json"
+            manifest.write_text(json.dumps({"package_revision": 4}), encoding="utf-8")
+            self.assertEqual(PACKAGE.read_package_revision(project), 4)
+
     def test_command_pools_reset_before_descriptor_pools_are_recycled(self):
         source = """  void DxvkCommandList::reset() {
     // Free resources and other objects
