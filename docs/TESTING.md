@@ -1,6 +1,6 @@
 # Тестирование и критерии готовности
 
-## Этап A — Native Android CI/package (подтверждён run #42)
+## Этап A — Native Android CI/package (подтверждён run #43)
 
 - Закрепить полный upstream commit и NDK toolchain.
 - Собрать D3D9, DXSO, DXVK core, Vulkan common, SPIR-V, util и Android WSI для AArch64.
@@ -70,9 +70,9 @@
 
 ## Runtime smoke APK — готов к проверке на устройстве
 
-CI run #3 собрал и подписал NativeActivity APK для arm64-v8a / Android API 26+. Он загружает системный libvulkan.so, передаёт GIPA в DXVK, устанавливает ANativeWindow, создаёт D3D9 device и выполняет повторный Clear/Present.
+CI run #5 собрал и подписал NativeActivity APK для arm64-v8a / Android API 26+. Он загружает системный libvulkan.so, передаёт GIPA в DXVK, устанавливает ANativeWindow, создаёт D3D9 device и выполняет повторный Clear/Present.
 
-[Скачать APK из Actions artifact](https://github.com/Snap888/DXVK-Android/actions/runs/49350702674/artifacts/16790266718).
+[Скачать APK из Actions artifact](https://github.com/Snap888/DXVK-Android/actions/runs/49352266198/artifacts/16789492650).
 
 Проверка на устройстве:
 
