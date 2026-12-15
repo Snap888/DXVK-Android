@@ -44,6 +44,23 @@ ANativeWindow* acquireWindow(HWND handle = nullptr) {
   return g_window;
 }
 
+void refreshScreenMetrics() {
+  ANativeWindow* window = acquireWindow();
+  if (!window)
+    return;
+
+  int32_t width = ANativeWindow_getWidth(window);
+  int32_t height = ANativeWindow_getHeight(window);
+  {
+    std::lock_guard<std::mutex> lock(g_windowMutex);
+    if (g_window == window && width > 0 && height > 0) {
+      g_screenWidth = uint32_t(width);
+      g_screenHeight = uint32_t(height);
+    }
+  }
+  ANativeWindow_release(window);
+}
+
 class AndroidWsiDriver final : public WsiDriver {
 public:
   std::vector<const char*> getInstanceExtensions() override {
@@ -69,6 +86,7 @@ public:
   bool getDesktopCoordinates(HMONITOR monitor, RECT* rect) override {
     if (monitor != monitorHandle() || !rect)
       return false;
+    refreshScreenMetrics();
     std::lock_guard<std::mutex> lock(g_windowMutex);
     if (!g_window || !g_screenWidth || !g_screenHeight)
       return false;
@@ -82,6 +100,7 @@ public:
   bool getDisplayMode(HMONITOR monitor, uint32_t index, WsiMode* mode) override {
     if (monitor != monitorHandle() || !mode)
       return false;
+    refreshScreenMetrics();
     uint32_t screenWidth = 0, screenHeight = 0;
     uint32_t renderWidth = 0, renderHeight = 0;
     {
@@ -286,6 +305,7 @@ extern "C" void* dxvkAndroidGetWindowHandle() {
 
 extern "C" void dxvkAndroidSetRenderSize(uint32_t width, uint32_t height) {
   WSI_LOGI("setRenderSize requested=%ux%u", width, height);
+  dxvk::wsi::refreshScreenMetrics();
   std::lock_guard<std::mutex> lock(dxvk::wsi::g_windowMutex);
   dxvk::wsi::g_renderWidth = width;
   dxvk::wsi::g_renderHeight = height;
