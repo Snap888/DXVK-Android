@@ -3,7 +3,7 @@
   "upstream_repository": "https://github.com/doitsujin/dxvk",
   "upstream_tag": "v2.6.2",
   "upstream_commit": "9d6f54a1ade20d1d27dd421024717a636f3d8c68",
-  "package_revision": 3,
+  "package_revision": 4,
   "target": "android-arm64-v8a",
   "minimum_android_api": 26,
   "ndk_version": "27.3.13750724",
@@ -33,8 +33,8 @@
   },
   "ci": {
     "workflow": ".github/workflows/build-native-android.yml",
-    "status": "successful",
-    "artifact_name_pattern": "dxvk-native-2.6.2-android-arm64-r3",
+    "status": "pending",
+    "artifact_name_pattern": "dxvk-native-2.6.2-android-arm64-r4",
     "validation": [
       "AArch64 archive architecture",
       "SHA-256 manifest",
