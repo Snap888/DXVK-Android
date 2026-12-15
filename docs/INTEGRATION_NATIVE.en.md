@@ -1,6 +1,6 @@
 # Native Android integration contract
 
-**Status: draft for DXVK 2.6.2; native archives, package SHA-256 validation and CMake consumer link passed in CI run #43. Android runtime acceptance remains pending.** This contract defines the boundary between the shared native DXVK library and an Android recompiler port. The game-specific D3D9 bridge remains in the game repository.
+**Status: draft for DXVK 2.6.2; native archives, package SHA-256 validation and CMake consumer link passed in CI run #46. Android runtime acceptance remains pending.** This contract defines the boundary between the shared native DXVK library and an Android recompiler port. The game-specific D3D9 bridge remains in the game repository.
 
 ## Native package contents
 
@@ -120,6 +120,6 @@ This snippet shows ordering only. The render-thread owner must synchronize teard
 
 ## Smoke APK and device acceptance
 
-The [CI smoke APK](https://github.com/Snap888/DXVK-Android/actions/runs/49352266198/artifacts/16789492650) uses the system `libvulkan.so`, passes GIPA, creates a D3D9 device and repeatedly executes Clear/Present. Installation and logcat instructions are in [TESTING.en.md](TESTING.en.md).
+The [CI smoke APK](https://github.com/Snap888/DXVK-Android/actions/runs/49488876326/artifacts/16855210791) uses the system `libvulkan.so`, passes GIPA, creates a D3D9 device and repeatedly executes Clear/Present. Installation and logcat instructions are in [TESTING.en.md](TESTING.en.md).
 
 The smoke APK has not yet been run on a physical device. It does not test custom Turnip injection and does not prove FC2, FC3 or Assassin's Creed compatibility. Test system Vulkan and each supported custom driver separately in every port.
