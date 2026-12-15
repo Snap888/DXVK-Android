@@ -4,7 +4,7 @@
 
 [Русская версия](README.md) · [Documentation](docs/README.en.md) · [Roadmap](ROADMAP.md)
 
-> **Current stage:** native Android ARM64 SDK revision 3 has passed four validator unit tests, the CMake consumer link test and final package validation in [CI run #37](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730). Android runtime/game tests have not been performed. Windows PE DLLs for x86/x64 are built separately and do not replace the native Android library.
+> **Current stage:** native Android ARM64 SDK revision 3 passed the build, four validator unit tests, CMake consumer link and package validation in [CI run #43](https://github.com/Snap888/DXVK-Android/actions/runs/49350535573). Windows PE DLLs for x86/x64 passed in [CI run #53](https://github.com/Snap888/DXVK-Android/actions/runs/49350535497). A smoke APK was built in [run #5](https://github.com/Snap888/DXVK-Android/actions/runs/49352266198), but physical-device Android runtime/game testing is still pending.
 
 ## Project goal
 
@@ -27,8 +27,8 @@ This is the primary target architecture for DXVK-Android.
 | Target | Status |
 |---|---|
 | Upstream DXVK 2.6.2 | Pinned to tag v2.6.2, commit prefix 9d6f54a |
-| Native Android ARM64 static D3D9 library | CI run #34 passed: seven AArch64 archives, SHA-256, CMake consumer link, relocatable pkg-config and final package verification; device runtime pending |
-| Windows PE DLL x86/x64 | CI run #48 successfully built and validated both PE architectures |
+| Native Android ARM64 static D3D9 library | CI run #43 passed: seven AArch64 archives, four validator tests, CMake consumer link, relocatable pkg-config and final package verification; device runtime pending |
+| Windows PE DLL x86/x64 | CI run #53 successfully built and validated both PE architectures |
 
 **Important:** Windows PE DLLs for Wine and a native Android static library are different artifacts. Windows DLLs cannot replace the libdxvk library used by the current recompiler D3D9 bridge.
 
@@ -49,10 +49,10 @@ This is the primary target architecture for DXVK-Android.
 The shared project does not include game code, HUD, control settings, frame generation, save games, or Turnip/Freedreno installation. The Vulkan driver remains an external dependency. Each game port owns ANativeWindow, lifecycle, Vulkan loader handoff, and its D3D9 bridge.
 
 ## CI artifacts
-- [Android runtime smoke APK](https://github.com/Snap888/DXVK-Android/actions/runs/49345127264/artifacts/16786411912) — signed APK to test the system Vulkan loader, D3D9 device creation and present on an ARM64 device.
+- [Android runtime smoke APK](https://github.com/Snap888/DXVK-Android/actions/runs/49352266198/artifacts/16789492650) — signed APK to test the system Vulkan loader, D3D9 device creation and present on an ARM64 device.
 
-- [Native Android ARM64 build run #37](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730) — package revision 3, ARM64/SHA validation, CMake consumer link and final package verification passed. Artifact: [dxvk-native-2.6.2-android-arm64-r3](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730/artifacts/16787573543). [Versioned preview bundle](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30-day CI artifact).
-- [Windows x86/x64 build run #48](https://github.com/Snap888/DXVK-Android/actions/runs/49345127419) — both PE DLL architectures passed.
+- [Native Android ARM64 build run #43](https://github.com/Snap888/DXVK-Android/actions/runs/49350535573) — package revision 3, seven ARM64 archives, four validator tests, CMake consumer link and final package validation passed. Artifact: [dxvk-native-2.6.2-android-arm64-r3](https://github.com/Snap888/DXVK-Android/actions/runs/49350535573/artifacts/16791816083). [Versioned preview bundle](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30-day CI artifact).
+- [Windows x86/x64 build run #53](https://github.com/Snap888/DXVK-Android/actions/runs/49350535497) — both PE DLL architectures passed.
 
 The native package has not yet been tested inside a game on an Android device; the manifest correctly records `runtime_tested: false`.
 
