@@ -58,7 +58,7 @@
 
 ## Current truth
 
-Windows CI run #53 proves PE x86/x64 cross-compilation and package validation. Native Android CI run #43 proves the seven ARM64 archives, four validator unit tests, CMake consumer link, relocatable package metadata and final package validation. Smoke APK CI run #5 proves APK packaging only. None of these prove Android device/game runtime compatibility.
+Windows CI run #53 proves PE x86/x64 cross-compilation and package validation. Native Android CI run #46 proves the seven ARM64 archives, four package-validator unit tests, five Android WSI contract tests, CMake consumer link, relocatable package metadata and final package validation. Smoke APK CI run #8 proves APK packaging only. None of these prove Android device/game runtime compatibility.
 
 
 ## Native Android ARM64 progress
