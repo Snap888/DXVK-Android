@@ -35,6 +35,18 @@ class AndroidWsiContractTests(unittest.TestCase):
         self.assertIn("ANativeWindow_acquire(g_window)", body)
         self.assertIn("handle != g_windowHandle", body)
 
+    def test_display_metrics_are_refreshed_from_the_current_native_window(self):
+        refresh = function_body("void refreshScreenMetrics(")
+        desktop = function_body("bool getDesktopCoordinates(")
+        modes = function_body("bool getDisplayMode(")
+        render_size = function_body('extern "C" void dxvkAndroidSetRenderSize(')
+        self.assertIn("ANativeWindow_getWidth(window)", refresh)
+        self.assertIn("ANativeWindow_getHeight(window)", refresh)
+        self.assertIn("g_window == window", refresh)
+        self.assertIn("refreshScreenMetrics();", desktop)
+        self.assertIn("refreshScreenMetrics();", modes)
+        self.assertIn("dxvk::wsi::refreshScreenMetrics();", render_size)
+
     def test_loader_handoff_selects_android_wsi_and_has_memory_ordering(self):
         body = function_body('extern "C" void dxvkAndroidSetInstanceProcAddr(')
         getter = function_body('extern "C" PFN_vkGetInstanceProcAddr dxvkAndroidGetInstanceProcAddr(')
