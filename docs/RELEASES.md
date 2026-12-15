@@ -2,7 +2,7 @@
 
 ## Номер пакета
 
-Формат: `<upstream>-android.<revision>`, например `2.6.2-android.1`.
+Формат: `<upstream>-android.<revision>`, например `2.6.2-android.4`.
 
 - upstream version — версия оригинального DXVK;
 - android revision — номер изменений упаковки/адаптеров проекта;
@@ -32,6 +32,6 @@
 
 ## Текущий статус DXVK 2.6.2
 
-Windows PE x86/x64: [CI run #48](https://github.com/Snap888/DXVK-Android/actions/runs/49345127419) успешно собрал и провалидировал оба гостевых варианта. Native Android ARM64: [CI run #37](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730) собрал SDK revision 3, проверил семь AArch64 архивов и SHA-256, выполнил CMake consumer link с `--no-undefined` и `pkg-config --validate`.
+Windows PE x86/x64: [CI run #48](https://github.com/Snap888/DXVK-Android/actions/runs/49345127419) успешно собрал и провалидировал оба гостевых варианта. Native Android ARM64: [CI run #37](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730) собрал SDK revision 3; revision 4 добавляет Adreno-safe порядок сброса command pools до повторного использования descriptor pools и проходит новую unit-проверку (CI pending), проверил семь AArch64 архивов и SHA-256, выполнил CMake consumer link с `--no-undefined` и `pkg-config --validate`.
 
 Версионированный preview bundle доступен как [latest ARM64 Actions artifact](https://github.com/Snap888/DXVK-Android/actions/runs/49347023730/artifacts/16787573543); versioned preview bundle remains in [run #35](https://github.com/Snap888/DXVK-Android/actions/runs/49343632421) (30 дней). Публикация GitHub prerelease опциональна и требует repository secret `RELEASE_TOKEN` с правом `contents:write`. На данный момент публичный GitHub Release не создан. Android runtime/device tests не выполнялись; пакет не объявляется Android-compatible.
