@@ -55,7 +55,7 @@ On-device test:
 adb logcat -c
 adb install -r dxvk-android-runtime-smoke.apk
 adb shell am start -n org.snap888.dxvkandroidsmoke/android.app.NativeActivity
-adb logcat -s DXVK-Android-Smoke
+adb logcat -s DXVK-Android-Smoke DXVK-Android-WSI
 ~~~
 
 Success is indicated by "D3D9 device created successfully" and repeated "present OK" messages. If it fails, provide the full DXVK-Android-Smoke log from launch. This APK uses the system Vulkan loader; custom Turnip injection and game ports are not covered. Each CI build uses a new debug signing key, so uninstall the previous package before updating: adb uninstall org.snap888.dxvkandroidsmoke.
