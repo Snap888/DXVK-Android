@@ -360,6 +360,35 @@ extern "C" PFN_vkGetInstanceProcAddr dxvkAndroidGetInstanceProcAddr();
     )
 
 
+
+def patch_adreno_command_pool_reset(root: pathlib.Path) -> None:
+    """Reset recorded command buffers before recycling referenced descriptors."""
+    cmdlist = root / "src/dxvk/dxvk_cmdlist.cpp"
+    replace_once(
+        cmdlist,
+        """  void DxvkCommandList::reset() {
+    // Free resources and other objects
+    // that are no longer in use
+    m_objectTracker.clear();""",
+        """  void DxvkCommandList::reset() {
+    // Android Adreno: invalidate recorded command buffers before recycling
+    // descriptor pools or releasing resources they still reference.
+    m_graphicsPool->reset();
+    m_transferPool->reset();
+
+    // Free resources and other objects
+    // that are no longer in use
+    m_objectTracker.clear();""",
+    )
+    replace_once(
+        cmdlist,
+        """    // Reset actual command buffers and pools
+    m_graphicsPool->reset();
+    m_transferPool->reset();""",
+        """    // Command buffers were reset before descriptor/resource recycling.""",
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("source", type=pathlib.Path, help="clean upstream DXVK v2.6.2 checkout")
@@ -374,6 +403,7 @@ def main() -> int:
     shutil.copy2(android_dir / "wsi_android.cpp", root / "src/wsi/android/wsi_platform_android.cpp")
     shutil.copy2(android_dir / "wsi_edid_android.cpp", root / "src/wsi/android/wsi_edid_android.cpp")
     patch_meson(root)
+    patch_adreno_command_pool_reset(root)
     print(f"Prepared native Android WSI/loader integration for DXVK {EXPECTED_COMMIT}")
     return 0
 
