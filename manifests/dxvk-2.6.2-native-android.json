@@ -46,11 +46,13 @@
     ],
     "preview_bundle_workflow": ".github/workflows/publish-native-preview.yml",
     "preview_bundle_artifact": "dxvk-native-2.6.2-android-arm64-preview-bundle",
-    "latest_successful_run": 49349940390,
-    "latest_artifact_id": 16788934905,
+    "latest_successful_run": 49350535573,
+    "latest_artifact_id": 16791816083,
     "validator_unit_tests": "4 passed",
-    "runtime_smoke_apk_run": 49345127264,
-    "wsi_contract_tests": "4 passed"
+    "runtime_smoke_apk_run": 49352266198,
+    "wsi_contract_tests": "4 passed",
+    "runtime_smoke_apk_artifact_id": 16789492650,
+    "windows_pe_latest_successful_run": 49350535497
   },
   "android_runtime_tested": false,
   "status": "native-build-package-validation-and-consumer-link-passed-runtime-pending",
