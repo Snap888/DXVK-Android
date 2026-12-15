@@ -7,6 +7,17 @@ import pathlib
 import shutil
 import sys
 
+def read_package_revision(project: pathlib.Path) -> int:
+    manifest_path = project / "manifests" / "dxvk-2.6.2-native-android.json"
+    if not manifest_path.is_file():
+        raise SystemExit("Missing project package manifest: " + str(manifest_path))
+    project_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    revision = project_manifest.get("package_revision")
+    if not isinstance(revision, int) or revision < 1:
+        raise SystemExit("Invalid package_revision in " + str(manifest_path))
+    return revision
+
+
 LIBRARIES = [
     "libdxvk_d3d9.a", "libdxso.a", "libdxvk.a", "libvkcommon.a",
     "libspirv.a", "libutil.a", "libwsi.a",
@@ -238,7 +249,7 @@ set(DXVKAndroid_FOUND TRUE)
     manifest_path = root / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest.update({
-        "package_revision": 3,
+        "package_revision": read_package_revision(project),
         "package_readme_languages": ["ru", "en"],
         "project_commit": os.environ.get("GITHUB_SHA", "local-build"),
         "minimum_android_api": 26,
