@@ -60,6 +60,8 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_validate_native_package.py' -v
       - name: Test Android WSI lifecycle and loader contract
         run: python3 -m unittest discover -s tests -p 'test_android_wsi_contract.py' -v
+      - name: Test Android DXVK command-pool lifetime patch
+        run: python3 -m unittest discover -s tests -p 'test_android_dxvk_patches.py' -v
 
       - name: Create Android ARM64 Meson cross file
         run: |
